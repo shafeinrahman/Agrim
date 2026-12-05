@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Phone, Star, User } from 'lucide-react';
 import { profileById } from '../data/mockData';
 import { useApp } from '../context/AppContext';
-import { formatCurrency, tx, STRINGS } from '../i18n/strings';
+import { formatCurrency, formatUnitQuantity, tx, STRINGS } from '../i18n/strings';
 import { Header } from '../components/Header';
 import { Card } from '../components/Card';
 
@@ -42,7 +42,7 @@ export function ProfilePage() {
           <h2 className="font-bold text-on-surface">{tx(STRINGS.profile.contractsHeld, lang)} ({held.length + farmed.length})</h2>
           {[...held, ...farmed].map((c) => (
             <Link key={c.id} to={`/deal/${c.id}`} className="flex items-center justify-between gap-2 pb-2 border-b border-outline last:border-0 last:pb-0 text-sm hover:text-primary">
-              <span className="text-on-surface">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`} • {c.quantityMaunds} {lang === 'bn' ? 'মণ' : 'maunds'}</span>
+              <span className="text-on-surface">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`} • {formatUnitQuantity(c.quantityKg, lang)}</span>
               <span className="text-on-surface-variant tabular-nums">{formatCurrency(c.currentPricePerKg, lang)}/kg</span>
             </Link>
           ))}

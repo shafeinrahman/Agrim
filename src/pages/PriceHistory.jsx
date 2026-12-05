@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { CROPS, DISTRICTS, PRICE_SERIES } from '../data/mockData';
-import { formatCurrency, formatNumber, tx, STRINGS } from '../i18n/strings';
+import { formatCurrency, formatNumber, formatUnitQuantity, tx, STRINGS } from '../i18n/strings';
 import { Header } from '../components/Header';
 import { TickerStrip } from '../components/TickerStrip';
 import { Card } from '../components/Card';
@@ -116,7 +116,6 @@ export function PriceHistory() {
               [STRINGS.prices.change30d, `${chg30 >= 0 ? '+' : ''}${chg30.toFixed(1)}%`],
               [STRINGS.prices.change90d, `${chg90 >= 0 ? '+' : ''}${chg90.toFixed(1)}%`],
               [STRINGS.prices.volumeLabel, formatNumber(volume, lang)],
-              [STRINGS.common.perMaund, formatCurrency(close * 37.32, lang)],
             ].map(([label, v], i) => (
               <div key={i} className="flex items-center justify-between pb-2 border-b border-outline last:border-0 last:pb-0">
                 <span className="text-sm text-on-surface-variant">{tx(label, lang)}</span>
@@ -129,7 +128,7 @@ export function PriceHistory() {
               {related.map((c) => (
                 <Link key={c.id} to={`/deal/${c.id}`} className="flex items-center justify-between gap-2 rounded-lg bg-surface-container-high border border-outline px-3 py-2 hover:border-outline-bright">
                   <span className="text-sm text-on-surface min-w-0">
-                    <span className="block truncate">{lang === 'bn' ? c.farmerBn : c.farmerEn} • {c.quantityMaunds} {lang === 'bn' ? 'মণ' : 'maunds'}</span>
+                    <span className="block truncate">{lang === 'bn' ? c.farmerBn : c.farmerEn} • {formatUnitQuantity(c.quantityKg, lang)}</span>
                     <span className="block text-xs text-on-surface-variant">{lang === 'bn' ? c.districtBn : c.districtEn} • {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}</span>
                   </span>
                   <span className="text-right shrink-0">

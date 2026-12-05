@@ -42,9 +42,9 @@ export function AgencyDashboard() {
       if (cropFilter !== 'all' && c.cropId !== cropFilter) return false;
       if (varietyFilter !== 'all' && c.varietyId !== varietyFilter) return false;
       if (districtFilter !== 'all' && c.districtId !== districtFilter) return false;
-      if (minQty !== '' && c.quantityMaunds < Number(minQty)) return false;
-      if (maxQty !== '' && c.quantityMaunds > Number(maxQty)) return false;
-      const value = c.quantityMaunds * c.pricePerMaund;
+      if (minQty !== '' && c.quantityKg < Number(minQty)) return false;
+      if (maxQty !== '' && c.quantityKg > Number(maxQty)) return false;
+      const value = c.quantityKg * c.pricePerKg;
       if (minValue !== '' && value < Number(minValue)) return false;
       if (maxValue !== '' && value > Number(maxValue)) return false;
       if (deliveryWithin !== 'any' && daysUntil(c.deliveryDate) > Number(deliveryWithin)) return false;
@@ -52,8 +52,8 @@ export function AgencyDashboard() {
       return true;
     });
     const sorted = [...list];
-    if (sort === 'value-high') sorted.sort((a, b) => (b.quantityMaunds * b.pricePerMaund) - (a.quantityMaunds * a.pricePerMaund));
-    if (sort === 'value-low') sorted.sort((a, b) => (a.quantityMaunds * a.pricePerMaund) - (b.quantityMaunds * b.pricePerMaund));
+    if (sort === 'value-high') sorted.sort((a, b) => (b.quantityKg * b.pricePerKg) - (a.quantityKg * a.pricePerKg));
+    if (sort === 'value-low') sorted.sort((a, b) => (a.quantityKg * a.pricePerKg) - (b.quantityKg * b.pricePerKg));
     if (sort === 'soonest') sorted.sort((a, b) => daysUntil(a.deliveryDate) - daysUntil(b.deliveryDate));
     if (sort === 'bids') sorted.sort((a, b) => (b.bids || []).length - (a.bids || []).length);
     return sorted;
@@ -126,10 +126,10 @@ export function AgencyDashboard() {
               </select>
             </label>
             <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.protection.filterMinQty, lang)}
-              <input type="number" min="0" value={minQty} onChange={(e) => setMinQty(e.target.value)} className={inputCls} />
+              <input type="number" min="0" value={minQty} onChange={(e) => setMinQty(e.target.value)} placeholder={lang === 'bn' ? 'কেজি' : 'kg'} className={inputCls} />
             </label>
             <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.protection.filterMaxQty, lang)}
-              <input type="number" min="0" value={maxQty} onChange={(e) => setMaxQty(e.target.value)} className={inputCls} />
+              <input type="number" min="0" value={maxQty} onChange={(e) => setMaxQty(e.target.value)} placeholder={lang === 'bn' ? 'কেজি' : 'kg'} className={inputCls} />
             </label>
             <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.protection.filterMinValue, lang)}
               <input type="number" min="0" value={minValue} onChange={(e) => setMinValue(e.target.value)} className={inputCls} />
@@ -169,9 +169,9 @@ export function AgencyDashboard() {
                 <div>
                   <h3 className="font-semibold text-on-surface">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
                   <p className="text-sm text-on-surface-variant">
-                    {tx(STRINGS.common.farmer, lang)}: {lang === 'bn' ? c.farmerBn : c.farmerEn} • {lang === 'bn' ? c.districtBn : c.districtEn} • {formatUnitQuantity(c.quantityMaunds, lang)}
+                    {tx(STRINGS.common.farmer, lang)}: {lang === 'bn' ? c.farmerBn : c.farmerEn} • {lang === 'bn' ? c.districtBn : c.districtEn} • {formatUnitQuantity(c.quantityKg, lang)}
                   </p>
-                  <p className="text-sm font-semibold text-on-surface tabular-nums mt-1">{tx(STRINGS.protection.contractValue, lang)}: {formatCurrency(c.quantityMaunds * c.pricePerMaund, lang)} • {tx(STRINGS.common.delivery, lang)}: {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}</p>
+                  <p className="text-sm font-semibold text-on-surface tabular-nums mt-1">{tx(STRINGS.protection.contractValue, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)} • {tx(STRINGS.common.delivery, lang)}: {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}</p>
                   <p className="text-sm text-on-surface-variant">{tx(STRINGS.protection.bidsReceived, lang)}: {(c.bids || []).length}</p>
                 </div>
                 <Link to={`/deal/${c.id}`} className="text-sm font-medium text-primary underline">{tx(STRINGS.myDeals.details, lang)} →</Link>
@@ -217,7 +217,7 @@ export function AgencyDashboard() {
             {protectedContracts.map((c) => (
               <Link key={c.id} to={`/deal/${c.id}`} className="flex items-center justify-between gap-2 pb-2 border-b border-outline last:border-0 last:pb-0 text-sm hover:text-primary">
                 <span className="text-on-surface">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</span>
-                <span className="text-on-surface-variant tabular-nums">{formatCurrency(c.quantityMaunds * c.pricePerMaund, lang)}</span>
+                <span className="text-on-surface-variant tabular-nums">{formatCurrency(c.quantityKg * c.pricePerKg, lang)}</span>
               </Link>
             ))}
           </Card>

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Search, Star } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { CROPS, DISTRICTS } from '../data/mockData';
-import { formatCurrency, formatNumber, tx, STRINGS } from '../i18n/strings';
+import { formatCurrency, formatNumber, formatUnitQuantity, tx, STRINGS } from '../i18n/strings';
 import { Header } from '../components/Header';
 import { TickerStrip } from '../components/TickerStrip';
 import { Card } from '../components/Card';
@@ -260,7 +260,7 @@ export function Trading() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
                         <WatchStar contractId={c.id} size="sm" />
-                        <Link to={`/deal/${c.id}`} className="font-medium text-on-surface hover:text-primary">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}<span className="block text-xs text-on-surface-variant font-normal">{lang === 'bn' ? c.districtBn : c.districtEn} • {c.quantityMaunds} {lang === 'bn' ? 'মণ' : 'maunds'}</span></Link>
+                        <Link to={`/deal/${c.id}`} className="font-medium text-on-surface hover:text-primary">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}<span className="block text-xs text-on-surface-variant font-normal">{lang === 'bn' ? c.districtBn : c.districtEn} • {formatUnitQuantity(c.quantityKg, lang)}</span></Link>
                       </div>
                     </td>
                     <td className="px-4 py-3 font-semibold text-on-surface tabular-nums">{formatCurrency(c.currentPricePerKg, lang)}</td>

@@ -1,8 +1,5 @@
 // ── Agrim demo data — frontend only, no backend ─────────────────────────────
-// Prices: 1 maund = 37.32 kg, 1 ton = 1000 kg. Contracts store per-maund lock
-// price AND per-kg prices (charts / trading use per-kg, like a stock price).
-export const KG_PER_MAUND = 37.32;
-export const KG_PER_TON = 1000;
+// Uniform unit: kilograms (kg). All quantities and prices are stored per kg.
 
 function seededRand(seed) {
   let s = seed;
@@ -77,12 +74,12 @@ export const CROPS = [
       { id: 'white', bn: 'সাদা পাট', en: 'White Jute', basePerKg: 72 },
     ],
   },
-  // ── NEW: raw jute fibre — sold in maunds, graded A / B / C ──────────────
+  // ── NEW: raw jute fibre — sold in kg, graded A / B / C ──────────────────
   // PLACEHOLDER: the grade labels below (Grade A / B / C) are intentionally
   // simple so Finn can rename them (e.g. to local grade names) in this file.
   {
     id: 'raw-jute', nameBn: 'কাঁচা পাট', nameEn: 'Raw Jute Fiber (Paat)', icon: 'raw-jute', type: 'raw',
-    unit: 'maund', unitBn: 'মণ',
+    unit: 'kg', unitBn: 'কেজি',
     districts: ['faridpur', 'kushtia', 'rajshahi', 'jessore'],
     buyersBn: 'বেসরকারি পাটকল ও রপ্তানি প্রতিষ্ঠান', buyersEn: 'Private jute mills and export houses',
     varieties: [
@@ -91,10 +88,10 @@ export const CROPS = [
       { id: 'grade-c', bn: 'গ্রেড C', en: 'Grade C', basePerKg: 70 },
     ],
   },
-  // ── NEW: jute yarn & twine — semi-processed, sold by kg or bale ─────────
+  // ── NEW: jute yarn & twine — semi-processed, sold in kg ─────────────────
   {
     id: 'jute-yarn', nameBn: 'পাটের সুতা ও দড়ি', nameEn: 'Jute Yarn & Twine', icon: 'jute-yarn', type: 'processed',
-    unit: 'kg/bale', unitBn: 'কেজি/বেল',
+    unit: 'kg', unitBn: 'কেজি',
     storageBn: 'নিরাপদে সংরক্ষণ করা যায় — পচনের ঝুঁকি কম', storageEn: 'Stores safely, lower spoilage risk',
     buyersBn: 'দড়ি-কারখানা, প্যাকেজিং ও রপ্তানি প্রতিষ্ঠান', buyersEn: 'Twine factories, packaging and export houses',
     varieties: [
@@ -180,44 +177,42 @@ function contract(o) {
   return {
     ...o,
     cropBn: crop.nameBn, cropEn: crop.nameEn,
-    cropType: crop.type || 'raw', cropUnit: crop.unit || 'maund',
+    cropType: crop.type || 'raw', cropUnit: crop.unit || 'kg',
     varietyBn: variety.bn, varietyEn: variety.en,
     districtBn: district.bn, districtEn: district.en,
-    pricePerKg: Math.round((o.pricePerMaund / KG_PER_MAUND) * 100) / 100,
-    quantityKg: Math.round(o.quantityMaunds * KG_PER_MAUND),
     history: makeHistory(o.currentPricePerKg, o.seed || 42),
     searchTokens: `${crop.nameBn} ${crop.nameEn} ${variety.bn} ${variety.en} ${o.farmerBn} ${o.farmerEn} ${district.bn} ${district.en}`,
   };
 }
 
 const BASE_CONTRACTS = [
-  contract({ id: 'deal-karim-potato', cropId: 'potato', varietyId: 'diamant', farmerBn: 'করিম', farmerEn: 'Karim', farmerId: 'karim', districtId: 'bogura', pricePerMaund: 1250, currentPricePerKg: 34.5, purchasePricePerKg: 29, quantityMaunds: 40, deliveryDate: '2027-03-15', deliveryShortBn: '১৫ মার্চ', deliveryShortEn: '15 Mar', deliveryFullBn: '১৫ মার্চ ২০২৭', deliveryFullEn: '15 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 12, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 11 }),
-  contract({ id: 'deal-rahima-onion', cropId: 'onion', varietyId: 'taherpuri', farmerBn: 'রহিমা', farmerEn: 'Rahima', farmerId: 'rahima', districtId: 'rangpur', pricePerMaund: 2400, currentPricePerKg: 64, purchasePricePerKg: 57, quantityMaunds: 25, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 9, tab: 'active', timelineStep: 3, agencyId: 'padma', protectionFeePct: 3, seed: 23 }),
-  contract({ id: 'deal-jamal-rice', cropId: 'rice', varietyId: 'dhan28', farmerBn: 'জামাল', farmerEn: 'Jamal', farmerId: 'jamal', districtId: 'jessore', pricePerMaund: 1480, currentPricePerKg: 39.5, purchasePricePerKg: null, quantityMaunds: 60, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 4, tab: 'active', timelineStep: 1, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 31 }),
-  contract({ id: 'deal-farid-onion', cropId: 'onion', varietyId: 'indian', farmerBn: 'ফরিদ', farmerEn: 'Farid', farmerId: 'farid', districtId: 'kushtia', pricePerMaund: 2200, currentPricePerKg: 57, purchasePricePerKg: null, quantityMaunds: 30, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 6, tab: 'active', timelineStep: 1, agencyId: 'delta', protectionFeePct: 2, seed: 47 }),
-  contract({ id: 'deal-nasrin-chilli', cropId: 'chilli', varietyId: 'green', farmerBn: 'নাসরিন', farmerEn: 'Nasrin', farmerId: 'nasrin', districtId: 'bogura', pricePerMaund: 3600, currentPricePerKg: 94, purchasePricePerKg: null, quantityMaunds: 15, deliveryDate: '2027-03-25', deliveryShortBn: '২৫ মার্চ', deliveryShortEn: '25 Mar', deliveryFullBn: '২৫ মার্চ ২০২৭', deliveryFullEn: '25 Mar 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 3, tab: 'active', timelineStep: 1, agencyId: 'padma', protectionFeePct: 2.8, seed: 53 }),
-  contract({ id: 'deal-hossain-rice29', cropId: 'rice', varietyId: 'dhan29', farmerBn: 'হোসেন', farmerEn: 'Hossain', farmerId: 'hossain', districtId: 'bogura', pricePerMaund: 1560, currentPricePerKg: 42.5, purchasePricePerKg: 36, quantityMaunds: 45, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'held', holderId: 'tanvir', holderBn: 'তানভীর আহমেদ', holderEn: 'Tanvir Ahmed', verified: true, tradable: true, volume: 18, tab: 'active', timelineStep: 2, agencyId: 'delta', protectionFeePct: 2, seed: 67 }),
-  contract({ id: 'deal-karim-lentil', cropId: 'lentil', varietyId: 'masur', farmerBn: 'করিম', farmerEn: 'Karim', farmerId: 'karim', districtId: 'rangpur', pricePerMaund: 4400, currentPricePerKg: 118, purchasePricePerKg: 102, quantityMaunds: 20, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 7, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 71 }),
-  contract({ id: 'deal-rahima-cardinal', cropId: 'potato', varietyId: 'cardinal', farmerBn: 'রহিমা', farmerEn: 'Rahima', farmerId: 'rahima', districtId: 'jessore', pricePerMaund: 1160, currentPricePerKg: 26.5, purchasePricePerKg: 27, quantityMaunds: 50, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 11, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 83 }),
-  contract({ id: 'deal-salma-jute', cropId: 'jute', varietyId: 'tosha', farmerBn: 'সালমা', farmerEn: 'Salma', farmerId: 'salma', districtId: 'kushtia', pricePerMaund: 3100, currentPricePerKg: 79, purchasePricePerKg: 74, quantityMaunds: 35, deliveryDate: '2027-01-10', deliveryShortBn: '১০ জানু', deliveryShortEn: '10 Jan', deliveryFullBn: '১০ জানুয়ারি ২০২৭', deliveryFullEn: '10 Jan 2027', status: 'completed', holderId: 'tanvir', holderBn: 'তানভীর আহমেদ', holderEn: 'Tanvir Ahmed', verified: true, tradable: false, volume: 5, tab: 'completed', timelineStep: 4, agencyId: 'delta', protectionFeePct: 2, seed: 91 }),
-  contract({ id: 'deal-nasrin-rice', cropId: 'rice', varietyId: 'miniket', farmerBn: 'নাসরিন', farmerEn: 'Nasrin', farmerId: 'nasrin', districtId: 'dinajpur', pricePerMaund: 1680, currentPricePerKg: 44, purchasePricePerKg: 40, quantityMaunds: 50, deliveryDate: '2027-01-04', deliveryShortBn: '০৪ জানু', deliveryShortEn: '04 Jan', deliveryFullBn: '০৪ জানুয়ারি ২০২৭', deliveryFullEn: '04 Jan 2027', status: 'completed', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: false, volume: 8, tab: 'completed', timelineStep: 4, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 97 }),
+  contract({ id: 'deal-karim-potato', cropId: 'potato', varietyId: 'diamant', farmerBn: 'করিম', farmerEn: 'Karim', farmerId: 'karim', districtId: 'bogura', pricePerKg: 33.5, currentPricePerKg: 34.5, purchasePricePerKg: 29, quantityKg: 1500, deliveryDate: '2027-03-15', deliveryShortBn: '১৫ মার্চ', deliveryShortEn: '15 Mar', deliveryFullBn: '১৫ মার্চ ২০২৭', deliveryFullEn: '15 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 12, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 11 }),
+  contract({ id: 'deal-rahima-onion', cropId: 'onion', varietyId: 'taherpuri', farmerBn: 'রহিমা', farmerEn: 'Rahima', farmerId: 'rahima', districtId: 'rangpur', pricePerKg: 64, currentPricePerKg: 64, purchasePricePerKg: 57, quantityKg: 950, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 9, tab: 'active', timelineStep: 3, agencyId: 'padma', protectionFeePct: 3, seed: 23 }),
+  contract({ id: 'deal-jamal-rice', cropId: 'rice', varietyId: 'dhan28', farmerBn: 'জামাল', farmerEn: 'Jamal', farmerId: 'jamal', districtId: 'jessore', pricePerKg: 39.5, currentPricePerKg: 39.5, purchasePricePerKg: null, quantityKg: 2250, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 4, tab: 'active', timelineStep: 1, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 31 }),
+  contract({ id: 'deal-farid-onion', cropId: 'onion', varietyId: 'indian', farmerBn: 'ফরিদ', farmerEn: 'Farid', farmerId: 'farid', districtId: 'kushtia', pricePerKg: 59, currentPricePerKg: 57, purchasePricePerKg: null, quantityKg: 1120, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 6, tab: 'active', timelineStep: 1, agencyId: 'delta', protectionFeePct: 2, seed: 47 }),
+  contract({ id: 'deal-nasrin-chilli', cropId: 'chilli', varietyId: 'green', farmerBn: 'নাসরিন', farmerEn: 'Nasrin', farmerId: 'nasrin', districtId: 'bogura', pricePerKg: 96.5, currentPricePerKg: 94, purchasePricePerKg: null, quantityKg: 560, deliveryDate: '2027-03-25', deliveryShortBn: '২৫ মার্চ', deliveryShortEn: '25 Mar', deliveryFullBn: '২৫ মার্চ ২০২৭', deliveryFullEn: '25 Mar 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 3, tab: 'active', timelineStep: 1, agencyId: 'padma', protectionFeePct: 2.8, seed: 53 }),
+  contract({ id: 'deal-hossain-rice29', cropId: 'rice', varietyId: 'dhan29', farmerBn: 'হোসেন', farmerEn: 'Hossain', farmerId: 'hossain', districtId: 'bogura', pricePerKg: 42, currentPricePerKg: 42.5, purchasePricePerKg: 36, quantityKg: 1680, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'held', holderId: 'tanvir', holderBn: 'তানভীর আহমেদ', holderEn: 'Tanvir Ahmed', verified: true, tradable: true, volume: 18, tab: 'active', timelineStep: 2, agencyId: 'delta', protectionFeePct: 2, seed: 67 }),
+  contract({ id: 'deal-karim-lentil', cropId: 'lentil', varietyId: 'masur', farmerBn: 'করিম', farmerEn: 'Karim', farmerId: 'karim', districtId: 'rangpur', pricePerKg: 118, currentPricePerKg: 118, purchasePricePerKg: 102, quantityKg: 750, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 7, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 71 }),
+  contract({ id: 'deal-rahima-cardinal', cropId: 'potato', varietyId: 'cardinal', farmerBn: 'রহিমা', farmerEn: 'Rahima', farmerId: 'rahima', districtId: 'jessore', pricePerKg: 31, currentPricePerKg: 26.5, purchasePricePerKg: 27, quantityKg: 1850, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 11, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 83 }),
+  contract({ id: 'deal-salma-jute', cropId: 'jute', varietyId: 'tosha', farmerBn: 'সালমা', farmerEn: 'Salma', farmerId: 'salma', districtId: 'kushtia', pricePerKg: 83, currentPricePerKg: 79, purchasePricePerKg: 74, quantityKg: 1300, deliveryDate: '2027-01-10', deliveryShortBn: '১০ জানু', deliveryShortEn: '10 Jan', deliveryFullBn: '১০ জানুয়ারি ২০২৭', deliveryFullEn: '10 Jan 2027', status: 'completed', holderId: 'tanvir', holderBn: 'তানভীর আহমেদ', holderEn: 'Tanvir Ahmed', verified: true, tradable: false, volume: 5, tab: 'completed', timelineStep: 4, agencyId: 'delta', protectionFeePct: 2, seed: 91 }),
+  contract({ id: 'deal-nasrin-rice', cropId: 'rice', varietyId: 'miniket', farmerBn: 'নাসরিন', farmerEn: 'Nasrin', farmerId: 'nasrin', districtId: 'dinajpur', pricePerKg: 45, currentPricePerKg: 44, purchasePricePerKg: 40, quantityKg: 1850, deliveryDate: '2027-01-04', deliveryShortBn: '০৪ জানু', deliveryShortEn: '04 Jan', deliveryFullBn: '০৪ জানুয়ারি ২০২৭', deliveryFullEn: '04 Jan 2027', status: 'completed', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: false, volume: 8, tab: 'completed', timelineStep: 4, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 97 }),
   // ── NEW: sample raw-jute + jute-yarn deals (2 per crop) ───────────────
   // Raw jute, Grade A — Faridpur, available on the market.
-  contract({ id: 'deal-arif-rawjute-a', cropId: 'raw-jute', varietyId: 'grade-a', farmerBn: 'আরিফ', farmerEn: 'Arif', farmerId: 'arif', districtId: 'faridpur', pricePerMaund: 3430, currentPricePerKg: 92, purchasePricePerKg: null, quantityMaunds: 45, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 5, tab: 'active', timelineStep: 1, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 113 }),
+  contract({ id: 'deal-arif-rawjute-a', cropId: 'raw-jute', varietyId: 'grade-a', farmerBn: 'আরিফ', farmerEn: 'Arif', farmerId: 'arif', districtId: 'faridpur', pricePerKg: 92, currentPricePerKg: 92, purchasePricePerKg: null, quantityKg: 1680, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 5, tab: 'active', timelineStep: 1, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 113 }),
   // Raw jute, Grade B — Kushtia, already bought (in My Deals).
-  contract({ id: 'deal-momena-rawjute-b', cropId: 'raw-jute', varietyId: 'grade-b', farmerBn: 'মোমেনা', farmerEn: 'Momena', farmerId: 'momena', districtId: 'kushtia', pricePerMaund: 3060, currentPricePerKg: 84, purchasePricePerKg: 76, quantityMaunds: 30, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 8, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 127 }),
-  // Jute twine — Jessore, available. Sold by kg/bale (32 maunds ≈ 1,194 kg).
-  contract({ id: 'deal-shafiq-yarn-twine', cropId: 'jute-yarn', varietyId: 'twine', farmerBn: 'শফিক', farmerEn: 'Shafiq', farmerId: 'shafiq', districtId: 'jessore', pricePerMaund: 6270, currentPricePerKg: 168, purchasePricePerKg: null, quantityMaunds: 32, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 4, tab: 'active', timelineStep: 1, agencyId: 'delta', protectionFeePct: 2, seed: 139 }),
+  contract({ id: 'deal-momena-rawjute-b', cropId: 'raw-jute', varietyId: 'grade-b', farmerBn: 'মোমেনা', farmerEn: 'Momena', farmerId: 'momena', districtId: 'kushtia', pricePerKg: 82, currentPricePerKg: 84, purchasePricePerKg: 76, quantityKg: 1120, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 8, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 127 }),
+  // Jute twine — Jessore, available. Sold by kg.
+  contract({ id: 'deal-shafiq-yarn-twine', cropId: 'jute-yarn', varietyId: 'twine', farmerBn: 'শফিক', farmerEn: 'Shafiq', farmerId: 'shafiq', districtId: 'jessore', pricePerKg: 168, currentPricePerKg: 168, purchasePricePerKg: null, quantityKg: 1200, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 4, tab: 'active', timelineStep: 1, agencyId: 'delta', protectionFeePct: 2, seed: 139 }),
   // Jute yarn — Rajshahi, already bought (in My Deals).
-  contract({ id: 'deal-bilkis-yarn', cropId: 'jute-yarn', varietyId: 'yarn', farmerBn: 'বিলকিস', farmerEn: 'Bilkis', farmerId: 'bilkis', districtId: 'rajshahi', pricePerMaund: 5520, currentPricePerKg: 152, purchasePricePerKg: 138, quantityMaunds: 25, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 6, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 151 }),
+  contract({ id: 'deal-bilkis-yarn', cropId: 'jute-yarn', varietyId: 'yarn', farmerBn: 'বিলকিস', farmerEn: 'Bilkis', farmerId: 'bilkis', districtId: 'rajshahi', pricePerKg: 148, currentPricePerKg: 152, purchasePricePerKg: 138, quantityKg: 950, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 6, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 151 }),
   // ── Awaiting protection: NOT on the market yet ──
-  contract({ id: 'deal-abdul-wheat', cropId: 'wheat', varietyId: 'gom30', farmerBn: 'আবদুল', farmerEn: 'Abdul', farmerId: 'abdul', districtId: 'dinajpur', pricePerMaund: 1640, currentPricePerKg: 42, purchasePricePerKg: null, quantityMaunds: 80, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'awaiting-protection', holderId: null, verified: true, tradable: false, volume: 0, tab: 'active', timelineStep: 1, seed: 103,
+  contract({ id: 'deal-abdul-wheat', cropId: 'wheat', varietyId: 'gom30', farmerBn: 'আবদুল', farmerEn: 'Abdul', farmerId: 'abdul', districtId: 'dinajpur', pricePerKg: 44, currentPricePerKg: 42, purchasePricePerKg: null, quantityKg: 3000, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'awaiting-protection', holderId: null, verified: true, tradable: false, volume: 0, tab: 'active', timelineStep: 1, seed: 103,
     bids: [
       { id: 'bid-aw1-1', agencyId: 'saferoute', feePct: 2.5, coverage: 120000, notesBn: 'দিনাজপুর–ঢাকা রুটে পূর্ণ সুরক্ষা।', notesEn: 'Full route cover, Dinajpur–Dhaka.' },
       { id: 'bid-aw1-2', agencyId: 'delta', feePct: 2.0, coverage: 100000, notesBn: 'কম ফি, মানসম্মত সুরক্ষা।', notesEn: 'Lowest fee, standard cover.' },
       { id: 'bid-aw1-3', agencyId: 'padma', feePct: 3.0, coverage: 150000, notesBn: 'সর্বোচ্চ কভারেজ, দ্রুত দাবি নিষ্পত্তি।', notesEn: 'Highest cover, fast claim settlement.' },
     ] }),
-  contract({ id: 'deal-selina-tomato', cropId: 'tomato', varietyId: 'bari14', farmerBn: 'সেলিনা', farmerEn: 'Selina', farmerId: 'selina', districtId: 'jessore', pricePerMaund: 880, currentPricePerKg: 23.5, purchasePricePerKg: null, quantityMaunds: 30, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'awaiting-protection', holderId: null, verified: true, tradable: false, volume: 0, tab: 'active', timelineStep: 1, seed: 109,
+  contract({ id: 'deal-selina-tomato', cropId: 'tomato', varietyId: 'bari14', farmerBn: 'সেলিনা', farmerEn: 'Selina', farmerId: 'selina', districtId: 'jessore', pricePerKg: 23.5, currentPricePerKg: 23.5, purchasePricePerKg: null, quantityKg: 1120, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'awaiting-protection', holderId: null, verified: true, tradable: false, volume: 0, tab: 'active', timelineStep: 1, seed: 109,
     bids: [
       { id: 'bid-aw2-1', agencyId: 'delta', feePct: 2.2, coverage: 40000, notesBn: 'পচনশীল পণ্যের জন্য শীতাতপ নিয়ন্ত্রিত পরিবহন।', notesEn: 'Cold-chain transport for perishables.' },
       { id: 'bid-aw2-2', agencyId: 'padma', feePct: 2.8, coverage: 60000, notesBn: 'দ্রুত ডেলিভারি ও পূর্ণ কভারেজ।', notesEn: 'Fast delivery, full cover.' },
@@ -288,9 +283,9 @@ function genContracts() {
     // Guarantee Karim (the demo farmer) has contracts in each home section.
     if (status === 'available' && karimAvailable < 2) { farmer = FARMER_POOL[0]; karimAvailable++; }
     if (status === 'completed' && karimCompleted < 1) { farmer = FARMER_POOL[0]; karimCompleted++; }
-    const qty = 10 + Math.floor(rand() * 17) * 5; // 10–90 maunds
+    const qtyKg = 400 + Math.floor(rand() * 31) * 100; // 400–3,400 kg
     const lockFactor = 0.92 + rand() * 0.2;
-    const pricePerMaund = Math.round(variety.basePerKg * lockFactor * KG_PER_MAUND / 10) * 10;
+    const pricePerKg = Math.round(variety.basePerKg * lockFactor * 100) / 100;
     const currentFactor = 0.9 + rand() * 0.3;
     const currentPricePerKg = Math.round(variety.basePerKg * currentFactor * 100) / 100;
     const date = status === 'completed'
@@ -302,9 +297,9 @@ function genContracts() {
       cropId: crop.id, varietyId: variety.id,
       farmerBn: farmer.bn, farmerEn: farmer.en, farmerId: farmer.id,
       districtId: district.id,
-      pricePerMaund, currentPricePerKg,
+      pricePerKg, currentPricePerKg,
       purchasePricePerKg: null,
-      quantityMaunds: qty,
+      quantityKg: qtyKg,
       deliveryDate: date.value, deliveryShortBn: date.shortBn, deliveryShortEn: date.shortEn,
       deliveryFullBn: date.fullBn, deliveryFullEn: date.fullEn,
       status, holderId: null, verified: true, tradable: false,
@@ -331,7 +326,7 @@ function genContracts() {
       base.protectionFeePct = 2 + Math.round(rand() * 10) / 10;
     }
     if (status === 'awaiting-protection') {
-      const total = qty * pricePerMaund;
+      const total = qtyKg * pricePerKg;
       const shuffled = [...AGENCIES].sort(() => rand() - 0.5);
       const nBids = 2 + Math.floor(rand() * 2);
       base.bids = shuffled.slice(0, nBids).map((a, bi) => ({
@@ -358,8 +353,8 @@ export const INITIAL_DEALS = CONTRACTS.filter((c) => c.status !== 'awaiting-prot
 // COMMENTED OUT in the UI — only one account can buy a contract).
 export const MARKET_PRICE_SUMMARY = {
   cropBn: 'আলু', cropEn: 'Potato', marketBn: 'বগুড়া বাজার', marketEn: 'Bogura Market',
-  currentPrice: 1180, weeklyChange: 40,
-  series: PRICE_SERIES['potato:diamant'].slice(-7).map((p, i) => ({ dayBn: `${7 - i} দিন আগে`, dayEn: `Day ${i + 1}`, price: Math.round(p.price * KG_PER_MAUND) })),
+  currentPrice: 31, weeklyChange: 1,
+  series: PRICE_SERIES['potato:diamant'].slice(-7).map((p, i) => ({ dayBn: `${7 - i} দিন আগে`, dayEn: `Day ${i + 1}`, price: Math.round(p.price) })),
 };
 export const INITIAL_GROUP_ORDER = null;
 export const BARTER_MATCHES = [];

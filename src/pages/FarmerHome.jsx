@@ -23,13 +23,13 @@ function ContractRow({ c }) {
           </div>
           <div className="min-w-0">
             <h3 className="font-semibold text-on-surface truncate">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
-            <p className="text-sm text-on-surface-variant">{formatUnitQuantity(c.quantityMaunds, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
+            <p className="text-sm text-on-surface-variant">{formatUnitQuantity(c.quantityKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
           </div>
         </div>
         <StatusLabel status={c.status === 'available' ? 'pending' : c.status} />
       </div>
       <div className="flex items-baseline justify-between">
-        <span className="font-bold text-lg text-on-surface tabular-nums">{formatCurrency(c.pricePerMaund, lang)}<span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'মণ' : 'maund'}</span></span>
+        <span className="font-bold text-lg text-on-surface tabular-nums">{formatCurrency(c.pricePerKg, lang)}<span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'কেজি' : 'kg'}</span></span>
         <span className="text-sm text-on-surface-variant">{lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}</span>
       </div>
       {c.status === 'available' ? (

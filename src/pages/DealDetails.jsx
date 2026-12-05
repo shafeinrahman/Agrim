@@ -24,7 +24,7 @@ export function DealDetails() {
   const [alertDir, setAlertDir] = useState('above');
 
   const matched = contracts.find((c) => c.id === id) || contracts[0];
-  const totalAmount = matched.quantityMaunds * matched.pricePerMaund;
+  const totalAmount = Math.round(matched.quantityKg * matched.pricePerKg);
   const margin = Math.round(totalAmount * (MARGIN_PCT / 100));
   const balance = totalAmount - margin;
   const hist = matched.history || [];
@@ -119,9 +119,9 @@ export function DealDetails() {
                     </div>
                   </header>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 pt-3 border-t border-outline">
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.priceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.pricePerMaund, lang)} <span className="text-xs font-normal text-on-surface-variant">/{lang === 'bn' ? 'মণ' : 'maund'}</span></p></div>
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.currentPriceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.currentPricePerKg, lang)} <span className="text-xs font-normal text-on-surface-variant">/kg</span></p></div>
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.qtyLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatUnitQuantity(matched.quantityMaunds, lang)}</p></div>
+                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.priceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.pricePerKg, lang)} <span className="text-xs font-normal text-on-surface-variant">/{lang === 'bn' ? 'কেজি' : 'kg'}</span></p></div>
+                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.currentPriceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.currentPricePerKg, lang)} <span className="text-xs font-normal text-on-surface-variant">/{lang === 'bn' ? 'কেজি' : 'kg'}</span></p></div>
+                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.qtyLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatUnitQuantity(matched.quantityKg, lang)}</p></div>
                     <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.deliveryLabel, lang)}</p><p className="font-bold text-on-surface">{lang === 'bn' ? matched.deliveryFullBn : matched.deliveryFullEn}</p></div>
                   </div>
                   {/* Futures payment breakdown — margin now, balance on delivery. No full payment upfront. */}
@@ -194,7 +194,7 @@ export function DealDetails() {
                 <Card className="flex flex-col gap-2">
                   <h2 className="font-bold text-on-surface">{tx(STRINGS.specs.title, lang)}</h2>
                   {[
-                    [STRINGS.specs.lotSize, `${formatUnitQuantity(matched.quantityMaunds, lang)} (${matched.quantityKg} kg)`],
+                    [STRINGS.specs.lotSize, formatUnitQuantity(matched.quantityKg, lang)],
                     [STRINGS.specs.tickSize, `${formatCurrency(0.5, lang)} /kg`],
                     [STRINGS.specs.marginPct, `${MARGIN_PCT}% (${formatCurrency(margin, lang)})`],
                     [STRINGS.specs.settlementDate, lang === 'bn' ? matched.deliveryFullBn : matched.deliveryFullEn],

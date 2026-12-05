@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { CONTRACTS, KG_PER_MAUND, cropById, varietyOf, districtById, agencyById } from '../data/mockData';
+import { CONTRACTS, cropById, varietyOf, districtById, agencyById } from '../data/mockData';
 
 const AppContext = createContext(null);
 
@@ -96,24 +96,25 @@ export function AppProvider({ children }) {
 
   // Farmer creates a contract → it goes to AWAITING PROTECTION first (not market).
   // Two dummy agency bids are seeded so the farmer can accept one right away in the demo.
-  const addFarmerPriceLock = ({ crop, variety, quantityMaunds, harvestDate, pricePerMaund: chosenPrice, districtId = 'bogura' }) => {
+  const addFarmerPriceLock = ({ crop, variety, quantityKg, harvestDate, pricePerKg: chosenPrice, districtId = 'bogura' }) => {
     const cropMeta = cropById(crop.id);
     const varietyMeta = variety || varietyOf(crop.id, crop.varieties[0].id);
     const district = districtById(districtId) || districtById('bogura');
     // Futures price is set by the farmer/creator — the suggested market price
     // is only a starting point; the farmer may override it.
-    const pricePerMaund = chosenPrice || Math.round(varietyMeta.basePerKg * KG_PER_MAUND);
+    const pricePerKg = chosenPrice || Math.round(varietyMeta.basePerKg);
     const newId = `deal-custom-${Date.now()}`;
-    const total = quantityMaunds * pricePerMaund;
+    const total = Math.round(quantityKg * pricePerKg);
     const newContract = {
       id: newId, cropId: crop.id, varietyId: varietyMeta.id,
       cropBn: cropMeta.nameBn, cropEn: cropMeta.nameEn,
+      cropType: cropMeta.type || 'raw', cropUnit: cropMeta.unit || 'kg',
       varietyBn: varietyMeta.bn, varietyEn: varietyMeta.en,
       farmerBn: 'করিম', farmerEn: 'Karim', farmerId: 'karim',
       districtBn: district.bn, districtEn: district.en,
-      pricePerMaund, pricePerKg: Math.round((pricePerMaund / KG_PER_MAUND) * 100) / 100,
-      currentPricePerKg: Math.round((pricePerMaund / KG_PER_MAUND) * 100) / 100, purchasePricePerKg: null,
-      quantityMaunds, quantityKg: Math.round(quantityMaunds * KG_PER_MAUND),
+      pricePerKg,
+      currentPricePerKg: pricePerKg, purchasePricePerKg: null,
+      quantityKg,
       deliveryDate: harvestDate.value,
       deliveryShortBn: harvestDate.labelBn, deliveryShortEn: harvestDate.labelEn.replace(' 2027', ''),
       deliveryFullBn: `${harvestDate.labelBn} ২০২৭`, deliveryFullEn: harvestDate.labelEn,

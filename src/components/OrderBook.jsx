@@ -13,7 +13,7 @@ export function OrderBook({ contract }) {
     const p = contract.currentPricePerKg;
     const mk = (side) => Array.from({ length: 5 }, (_, i) => ({
       price: Math.round(p * (side === 'bid' ? 1 - 0.004 * (i + 1) : 1 + 0.004 * (i + 1)) * 100) / 100,
-      qty: 2 + Math.floor(rand() * 18),
+      qty: (2 + Math.floor(rand() * 18)) * 50,
     }));
     return { bids: mk('bid'), asks: mk('ask') };
   }, [contract.id, contract.currentPricePerKg]);
@@ -23,7 +23,7 @@ export function OrderBook({ contract }) {
     <div key={o.price} className="relative flex items-center justify-between px-3 py-1.5 text-sm">
       <span className="absolute inset-y-0 left-0 opacity-10" style={{ width: `${(o.qty / maxQty) * 100}%`, background: side === 'bid' ? '#16a34a' : '#dc2626' }} aria-hidden="true" />
       <span className={`relative font-semibold tabular-nums ${side === 'bid' ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>{formatCurrency(o.price, lang)}</span>
-      <span className="relative text-on-surface-variant tabular-nums">{formatNumber(o.qty, lang)} {lang === 'bn' ? 'মণ' : 'maunds'}</span>
+      <span className="relative text-on-surface-variant tabular-nums">{formatNumber(o.qty, lang)} {lang === 'bn' ? 'কেজি' : 'kg'}</span>
     </div>
   );
 

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Check, ChevronDown, ShieldCheck, Star } from 'lucide-react';
 import { agencyById } from '../data/mockData';
 import { useApp } from '../context/AppContext';
-import { formatCurrency, formatNumber, tx, STRINGS } from '../i18n/strings';
+import { formatCurrency, formatNumber, formatUnitQuantity, tx, STRINGS } from '../i18n/strings';
 import { Card } from './Card';
 
 // Shared "Awaiting Protection" section — used on Farmer home + My Deals.
@@ -74,9 +74,9 @@ export function AwaitingProtectionSection({ contracts }) {
                   <span>
                     <span className="font-semibold text-on-surface block">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</span>
                     <span className="text-sm text-on-surface-variant block">
-                      {c.quantityMaunds} {lang === 'bn' ? 'মণ' : 'maunds'} • {lang === 'bn' ? c.districtBn : c.districtEn} • {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}
+                      {formatUnitQuantity(c.quantityKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn} • {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}
                     </span>
-                    <span className="text-sm font-semibold text-on-surface tabular-nums block mt-1">{tx(STRINGS.protection.contractValue, lang)}: {formatCurrency(c.quantityMaunds * c.pricePerMaund, lang)}</span>
+                    <span className="text-sm font-semibold text-on-surface tabular-nums block mt-1">{tx(STRINGS.protection.contractValue, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)}</span>
                   </span>
                   <span className="flex items-center gap-2 shrink-0">
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950 dark:border-amber-800">

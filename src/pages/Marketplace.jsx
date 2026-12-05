@@ -38,7 +38,7 @@ export function Marketplace() {
       if (varietyFilter !== 'all' && o.varietyId !== varietyFilter) return false;
       if (districtFilter !== 'all' && o.districtId !== districtFilter) return false;
       if (maxPrice !== '' && o.currentPricePerKg > Number(maxPrice)) return false;
-      if (maxQty !== '' && o.quantityMaunds > Number(maxQty)) return false;
+      if (maxQty !== '' && o.quantityKg > Number(maxQty)) return false;
       if (deliveryWithin !== 'any' && daysUntil(o.deliveryDate) > Number(deliveryWithin)) return false;
       if (q && !(o.searchTokens.toLowerCase().includes(q))) return false;
       return true;
@@ -125,7 +125,7 @@ export function Marketplace() {
                 <input type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="৳/kg" className={inputCls} />
               </label>
               <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterMaxQty, lang)}
-                <input type="number" min="0" value={maxQty} onChange={(e) => setMaxQty(e.target.value)} placeholder={lang === 'bn' ? 'মণ' : 'maunds'} className={inputCls} />
+                <input type="number" min="0" value={maxQty} onChange={(e) => setMaxQty(e.target.value)} placeholder={lang === 'bn' ? 'কেজি' : 'kg'} className={inputCls} />
               </label>
               <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterDelivery, lang)}
                 <select value={deliveryWithin} onChange={(e) => setDeliveryWithin(e.target.value)} className={selectCls}>

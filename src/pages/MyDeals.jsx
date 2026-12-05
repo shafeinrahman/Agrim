@@ -105,7 +105,7 @@ export function MyDeals() {
                     </div>
                   </div>
                   <div className="flex items-baseline justify-between">
-                    <span className="font-bold text-lg text-on-surface tabular-nums">{formatCurrency(c.pricePerMaund, lang)}<span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'মণ' : 'maund'}</span></span>
+                    <span className="font-bold text-lg text-on-surface tabular-nums">{formatCurrency(c.pricePerKg, lang)}<span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'কেজি' : 'kg'}</span></span>
                     <span className="text-sm text-on-surface-variant">{lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}</span>
                   </div>
                   <Link to={`/deal/${c.id}`} className="text-sm font-medium text-primary underline">{tx(STRINGS.myDeals.details, lang)} →</Link>
@@ -140,7 +140,7 @@ export function MyDeals() {
                 <Link key={c.id} to={`/deal/${c.id}`} className="flex items-center justify-between gap-2 pb-2 border-b border-outline last:border-0 last:pb-0 text-sm hover:text-primary">
                   <span className="text-on-surface truncate">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</span>
                   <span className={`font-semibold tabular-nums shrink-0 ${profit && profit.total >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
-                    {profit ? `${profit.total >= 0 ? '+' : ''}${formatCurrency(profit.total, lang)}` : formatCurrency(c.quantityMaunds * c.pricePerMaund, lang)}
+                    {profit ? `${profit.total >= 0 ? '+' : ''}${formatCurrency(profit.total, lang)}` : formatCurrency(c.quantityKg * c.pricePerKg, lang)}
                   </span>
                 </Link>
               );

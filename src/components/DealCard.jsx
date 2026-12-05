@@ -17,14 +17,14 @@ export function DealCard({ deal, isCompleted = false, period = '3M' }) {
   const { lang } = useApp();
   const profit = profitOf(deal);
   const name = lang === 'bn' ? `${deal.cropBn} (${deal.varietyBn})` : `${deal.cropEn} (${deal.varietyEn})`;
-  const total = deal.quantityMaunds * deal.pricePerMaund;
+  const total = deal.quantityKg * deal.pricePerKg;
   return (
     <Card className="flex flex-col gap-3">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-semibold text-on-surface">{name}</h2>
           <p className="text-sm text-on-surface-variant">
-            {lang === 'bn' ? deal.farmerBn : deal.farmerEn} ({lang === 'bn' ? deal.districtBn : deal.districtEn}) • {formatUnitQuantity(deal.quantityMaunds, lang)}
+            {lang === 'bn' ? deal.farmerBn : deal.farmerEn} ({lang === 'bn' ? deal.districtBn : deal.districtEn}) • {formatUnitQuantity(deal.quantityKg, lang)}
           </p>
         </div>
         <div className="flex flex-col items-end gap-1.5 shrink-0">

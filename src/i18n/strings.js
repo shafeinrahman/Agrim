@@ -10,11 +10,11 @@ export function formatNumber(value, lang = 'bn') {
 export function formatCurrency(value, lang = 'bn') {
   return `৳${formatNumber(Math.round(value), lang)}`;
 }
-export function formatUnitQuantity(qty, lang = 'bn') {
-  return lang === 'bn' ? `${toBanglaDigits(qty)} মণ` : `${qty} maunds`;
-}
 export function formatKg(value, lang = 'bn') {
-  return lang === 'bn' ? `${toBanglaDigits(value)} কেজি` : `${value} kg`;
+  return lang === 'bn' ? `${formatNumber(value, 'bn')} কেজি` : `${formatNumber(value, 'en')} kg`;
+}
+export function formatUnitQuantity(qty, lang = 'bn') {
+  return formatKg(qty, lang);
 }
 // Every new string is { bn, en } — tx() picks by language, never falls back to English on Bangla pages.
 export function tx(obj, lang) {
@@ -114,7 +114,6 @@ export const STRINGS = {
     noResults: { bn: 'কোনো ফলাফল পাওয়া যায়নি', en: 'No matching results' },
     noResultsSub: { bn: 'ফিল্টার বদলে আবার চেষ্টা করুন।', en: 'Try changing the filters.' },
     perKg: { bn: 'প্রতি কেজি', en: 'per kg' },
-    perMaund: { bn: 'প্রতি মণ', en: 'per maund' },
     quantity: { bn: 'পরিমাণ', en: 'Quantity' },
     delivery: { bn: 'ডেলিভারি', en: 'Delivery' },
     district: { bn: 'জেলা', en: 'District' },
@@ -130,7 +129,6 @@ export const STRINGS = {
     back: { bn: 'ফিরে যান', en: 'Back' },
     seller: { bn: 'বিক্রেতা', en: 'Seller' },
     expiry: { bn: 'মেয়াদ', en: 'Expiry' },
-    perTon: { bn: 'প্রতি টন', en: 'per ton' },
     daysLeft: { bn: 'দিন বাকি', en: 'days left' },
   },
 
@@ -167,7 +165,7 @@ export const STRINGS = {
     header: { bn: 'চুক্তি তৈরি করুন', en: 'Create Contract' },
     step1Title: { bn: 'কোন ফসল বিক্রি করবেন?', en: 'Choose your crop' },
     step2Title: { bn: 'কোন জাত?', en: 'Choose the variety' },
-    step3Title: { bn: 'কত মণ ফসল দেবেন?', en: 'Select quantity in maunds (1 maund = 37.32 kg)' },
+    step3Title: { bn: 'কত কেজি ফসল দেবেন?', en: 'Select quantity in kilograms' },
     step4Title: { bn: 'কবে ফসল তুলবেন?', en: 'Expected harvest date' },
     step5Title: { bn: 'সব তথ্য যাচাই করুন', en: 'Review your contract' },
     estimateLabel: { bn: 'আনুমানিক মোট', en: 'Estimated total' },
@@ -180,13 +178,8 @@ export const STRINGS = {
     protectionNote: { bn: 'চুক্তিটি সরাসরি বাজারে যাবে না — প্রথমে সুরক্ষা সংস্থার দরপত্র হবে।', en: 'This contract will not go straight to market — protection agencies bid on it first.' },
     priceStepTitle: { bn: 'আপনার দাম ঠিক করুন', en: 'Set your price' },
     suggestedPrice: { bn: 'বাজারের প্রস্তাবিত দাম', en: 'Suggested market price' },
-    yourPrice: { bn: 'আপনার দাম (প্রতি মণ)', en: 'Your price (per maund)' },
+    yourPrice: { bn: 'আপনার দাম (প্রতি কেজি)', en: 'Your price (per kg)' },
     priceWhy: { bn: 'ফিউচারস চুক্তিতে দাম ঠিক করেন চুক্তি তৈরি করা কৃষক — বাজারের দাম শুধু পরামর্শ।', en: 'In a futures contract the farmer who creates it sets the price — the market price is only a suggestion.' },
-    unitLabel: { bn: 'পরিমাণের একক', en: 'Quantity unit' },
-    unitMaund: { bn: 'মণ', en: 'Maunds' },
-    unitKg: { bn: 'কেজি', en: 'Kilos' },
-    unitTon: { bn: 'টন', en: 'Tons' },
-    conversionNote: { bn: '১ মণ = ৩৭.৩২ কেজি • ১ টন = ১০০০ কেজি', en: '1 maund = 37.32 kg • 1 ton = 1000 kg' },
     districtRow: { bn: 'জেলা', en: 'District' },
     cropRow: { bn: 'ফসল', en: 'Crop' },
     varietyRow: { bn: 'জাত', en: 'Variety' },
@@ -207,7 +200,7 @@ export const STRINGS = {
     filterVariety: { bn: 'জাত', en: 'Variety' },
     filterDistrict: { bn: 'জেলা', en: 'District' },
     filterMaxPrice: { bn: 'সর্বোচ্চ দাম (প্রতি কেজি)', en: 'Max price (per kg)' },
-    filterMaxQty: { bn: 'সর্বোচ্চ পরিমাণ (মণ)', en: 'Max quantity (maunds)' },
+    filterMaxQty: { bn: 'সর্বোচ্চ পরিমাণ (কেজি)', en: 'Max quantity (kg)' },
     filterDelivery: { bn: 'ডেলিভারি কতদিনের মধ্যে', en: 'Delivery within' },
     sort: { bn: 'সাজান', en: 'Sort' },
     sortPriceLow: { bn: 'দাম: কম থেকে বেশি', en: 'Price: low to high' },
@@ -404,8 +397,8 @@ export const STRINGS = {
     protectedContracts: { bn: 'আপনার সুরক্ষিত চুক্তি', en: 'Contracts you protect' },
     contractValue: { bn: 'চুক্তির মূল্য', en: 'Contract value' },
     loginNote: { bn: 'ডেমো লগইন — নিচের যেকোনো সংস্থা বেছে নিন।', en: 'Demo login — pick any agency below.' },
-    filterMinQty: { bn: 'সর্বনিম্ন পরিমাণ (মণ)', en: 'Min quantity (maunds)' },
-    filterMaxQty: { bn: 'সর্বোচ্চ পরিমাণ (মণ)', en: 'Max quantity (maunds)' },
+    filterMinQty: { bn: 'সর্বনিম্ন পরিমাণ (কেজি)', en: 'Min quantity (kg)' },
+    filterMaxQty: { bn: 'সর্বোচ্চ পরিমাণ (কেজি)', en: 'Max quantity (kg)' },
     filterMinValue: { bn: 'সর্বনিম্ন মূল্য (৳)', en: 'Min contract value (৳)' },
     filterMaxValue: { bn: 'সর্বোচ্চ মূল্য (৳)', en: 'Max contract value (৳)' },
     filterDelivery: { bn: 'ডেলিভারি কতদিনের মধ্যে', en: 'Delivery within' },

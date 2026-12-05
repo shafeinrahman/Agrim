@@ -21,8 +21,8 @@
 - Favicon: `public/favicon.svg` (single-colour mark, `#16A34A`, with a `prefers-color-scheme: dark` override to `#22C55E`), `public/favicon-32.png` (32px, transparent background), `public/apple-touch-icon.png` (180×180, white mark on green). Linked from `index.html` with relative paths so they work under the Vite `base: './'` build.
 
 ### New crops (in `src/data/mockData.js`, `CROPS`)
-- **Raw jute fiber / কাঁচা পাট (Paat)** — `id: raw-jute`, `type: raw`, sold in maunds. Varieties are grades: Grade A ৳92/kg, Grade B ৳82/kg, Grade C ৳70/kg. **Placeholder:** the grade labels are simple `Grade A / B / C` on purpose — rename them in `mockData.js` (search `grade-a`). Growing districts: Faridpur, Kushtia, Rajshahi, Jessore (Faridpur + Rajshahi were added to `DISTRICTS`). Typical buyers: private jute mills and export houses.
-- **Jute yarn & twine / পাটের সুতা ও দড়ি** — `id: jute-yarn`, `type: processed`, sold by kg or bale. Varieties: Jute Yarn ৳148/kg, Jute Twine ৳168/kg. Shows a violet **Processed** badge (OfferCard, DealCard, Create Contract tiles, deal details) and the note “Stores safely, lower spoilage risk” on its deal-detail card, with a small 7-day price chart. Raw jute's deal-detail card shows its buyers and growing districts instead.
+- **Raw jute fiber / কাঁচা পাট (Paat)** — `id: raw-jute`, `type: raw`, sold in kg. Varieties are grades: Grade A ৳92/kg, Grade B ৳82/kg, Grade C ৳70/kg. **Placeholder:** the grade labels are simple `Grade A / B / C` on purpose — rename them in `mockData.js` (search `grade-a`). Growing districts: Faridpur, Kushtia, Rajshahi, Jessore (Faridpur + Rajshahi were added to `DISTRICTS`). Typical buyers: private jute mills and export houses.
+- **Jute yarn & twine / পাটের সুতা ও দড়ি** — `id: jute-yarn`, `type: processed`, sold in kg. Varieties: Jute Yarn ৳148/kg, Jute Twine ৳168/kg. Shows a violet **Processed** badge (OfferCard, DealCard, Create Contract tiles, deal details) and the note “Stores safely, lower spoilage risk” on its deal-detail card, with a small 7-day price chart. Raw jute's deal-detail card shows its buyers and growing districts instead.
 - Icons: `src/components/CropIcon.jsx` — hand-drawn stroke SVGs in the same 24×24 stroke style as the lucide crop icons (tied fibre bundle for raw jute, twine ball for yarn).
 - Sample data: 2 hardcoded deals per new crop in `BASE_CONTRACTS` — raw jute: `deal-arif-rawjute-a` (Grade A, Faridpur, available) + `deal-momena-rawjute-b` (Grade B, Kushtia, held); jute yarn: `deal-shafiq-yarn-twine` (Twine, Jessore, available) + `deal-bilkis-yarn` (Yarn, Rajshahi, held). The deterministic generated pool also covers both crops, and `PRICE_SERIES` gives both a 90-day history, so Price History, the ticker and the deal charts include them automatically.
 - Marketplace filter: a **Raw crops / Processed** segmented filter (`STRINGS.marketplace.filterType`) sits above the crop chips and filters by `cropType`; every existing crop is `type: raw`.
@@ -38,7 +38,7 @@
 
 ### Placeholders / things left for Finn
 - Grade labels for raw jute (`Grade A / B / C`) — rename in `src/data/mockData.js`.
-- Jute yarn is sold “by kg or bale”, but contracts in this codebase are still stored in maunds internally (1 maund = 37.32 kg); a bale weight was not invented — the yarn deals use maunds with the per-kg price shown. If bales have a standard weight, add a `baleKg` field to the yarn crop and surface it in `CreateLock` / `DealDetails`.
+- All crops and contracts use kilograms (`kg`) as the single uniform unit.
 - The violet Processed badge colour is new (no violet existed in the palette); it was chosen so processed products are unmistakable next to the sky-blue Verified badge.
 - Small (14px) secondary/meta labels were kept as designed; only body text and form controls are 16px+.
 
@@ -48,8 +48,8 @@
 
 - **Frontend Stack:** React 18, Vite, React Router (`HashRouter`), Tailwind CSS, `lucide-react` icons. (Frontend prototype using deterministic mock data in `src/data/mockData.js`; no backend required.)
 - **Units & Pricing:**
-  - `1 maund = 37.32 kg`, `1 ton = 1,000 kg`.
-  - Contracts store both per-maund lock prices and per-kg prices (charts and secondary trading use per-kg prices, like a stock price).
+  - Uniform unit: kilograms (`kg`) across all crops, contracts, charts, and filters.
+  - Contracts store lock prices per kg (`pricePerKg`), current prices per kg (`currentPricePerKg`), and quantities in kg (`quantityKg`).
   - 90-day deterministic price history (`makeHistory`) is generated per crop/variety so charts remain consistent across reloads.
 - **Supported Districts (Demo Data):** Bogura (`বগুড়া`), Rangpur (`রংপুর`), Jessore (`যশোর`), Dinajpur (`দিনাজপুর`), Kushtia (`কুষ্টিয়া`).
 - **Global State & `localStorage` Persistence (`AppContext.jsx`):**
@@ -91,7 +91,7 @@
 ### 5.4 Create Futures Contract (`/create` — `CreateLock.jsx`)
 - **Purpose:** Allows a farmer (or agent on their behalf) to lock in a pre-harvest futures contract.
 - **Features:**
-  - Crop & variety selection, quantity (maunds/kg), target price, district, and delivery date.
+  - Crop & variety selection, quantity (kg), target price (৳/kg), district, and delivery date.
   - Submits the contract into the **Protection-Agency bidding flow** before it becomes tradable on the market.
 
 ### 5.5 Protection Agency Dashboard (`/agency` — `Agency.jsx`)
@@ -105,7 +105,7 @@
 - **Purpose:** Browse and filter available, protection-verified futures contracts.
 - **Features:**
   - Working filters (crop, district, delivery window, sort order, clear filters).
-  - `OfferCard` list showing crop icon, variety, farmer & district, `/kg` and `/maund` price, quantity, weekly `%` change, `Verified` badge, delivery date, and `View` button linking to `/deal/:id`.
+  - `OfferCard` list showing crop icon, variety, farmer & district, `/kg` price and locked `/kg` price, quantity in `kg`, weekly `%` change, `Verified` badge, delivery date, and `View` button linking to `/deal/:id`.
 
 ### 5.7 Trading Desk (`/trade` — `Trading.jsx`)
 - **Purpose:** Stock/futures-exchange style secondary trading interface.
