@@ -129,15 +129,15 @@ export function Trading() {
         </section>
 
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface">{tx(STRINGS.trading.gainersList, lang)}</h2>
             {gainers.map(moverCard)}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface">{tx(STRINGS.trading.losersList, lang)}</h2>
             {losers.map(moverCard)}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface">{tx(STRINGS.trading.mostActive, lang)}</h2>
             {mostActive.map((c) => (
               <Link key={c.id} to={`/deal/${c.id}`} className="rounded-xl bg-surface-container border border-outline p-4 flex items-center justify-between hover:border-outline-bright">
@@ -155,7 +155,7 @@ export function Trading() {
         </section>
 
         {/* Settlement calendar — contracts expiring soonest */}
-        <section className="flex flex-col gap-2">
+        <section className="flex flex-col gap-2 min-w-0">
           <h2 className="font-bold text-lg text-on-surface">{tx(STRINGS.home.upcomingSettlements, lang)}</h2>
           <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
             {settlingSoon.map((c) => (
@@ -167,7 +167,7 @@ export function Trading() {
           </div>
         </section>
 
-        <section className="rounded-xl bg-surface-container border border-outline p-4 flex flex-col gap-3">
+        <section className="min-w-0 w-full rounded-xl bg-surface-container border border-outline p-3 sm:p-4 flex flex-col gap-3">
           <div className="relative">
             <Search className="w-5 h-5 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
             <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={tx(STRINGS.marketplace.searchPlaceholder, lang)}
@@ -181,27 +181,27 @@ export function Trading() {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterVariety, lang)}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 min-w-0">
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterVariety, lang)}
               <select value={varietyFilter} onChange={(e) => setVarietyFilter(e.target.value)} disabled={cropFilter === 'all'} className={selectCls}>
                 <option value="all">{tx(STRINGS.common.all, lang)}</option>
                 {varieties.map((v) => <option key={v.id} value={v.id}>{lang === 'bn' ? v.bn : v.en}</option>)}
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.common.district, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.common.district, lang)}
               <select value={districtFilter} onChange={(e) => setDistrictFilter(e.target.value)} className={selectCls}>
                 <option value="all">{tx(STRINGS.common.all, lang)}</option>
                 {DISTRICTS.map((d) => <option key={d.id} value={d.id}>{lang === 'bn' ? d.bn : d.en}</option>)}
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterChange, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterChange, lang)}
               <select value={changeFilter} onChange={(e) => setChangeFilter(e.target.value)} className={selectCls}>
                 <option value="all">{tx(STRINGS.trading.changeAll, lang)}</option>
                 <option value="up">{tx(STRINGS.trading.changeUp, lang)}</option>
                 <option value="down">{tx(STRINGS.trading.changeDown, lang)}</option>
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterExpiry, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterExpiry, lang)}
               <select value={expiryWithin} onChange={(e) => setExpiryWithin(e.target.value)} className={selectCls}>
                 <option value="any">{tx(STRINGS.marketplace.anyTime, lang)}</option>
                 <option value="45">≤ 45 {tx(STRINGS.marketplace.days, lang)}</option>
@@ -209,16 +209,16 @@ export function Trading() {
                 <option value="90">≤ 90 {tx(STRINGS.marketplace.days, lang)}</option>
               </select>
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterMinPrice, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterMinPrice, lang)}
               <input type="number" min="0" value={minPrice} onChange={(e) => setMinPrice(e.target.value)} className={inputCls} />
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterMaxPrice, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterMaxPrice, lang)}
               <input type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} className={inputCls} />
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterMinVolume, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterMinVolume, lang)}
               <input type="number" min="0" value={minVolume} onChange={(e) => setMinVolume(e.target.value)} className={inputCls} />
             </label>
-            <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.trading.filterMaxVolume, lang)}
+            <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.trading.filterMaxVolume, lang)}
               <input type="number" min="0" value={maxVolume} onChange={(e) => setMaxVolume(e.target.value)} className={inputCls} />
             </label>
           </div>

@@ -13,14 +13,14 @@ export function OfferCard({ offer }) {
   const name = lang === 'bn' ? `${offer.cropBn} (${offer.varietyBn})` : `${offer.cropEn} (${offer.varietyEn})`;
   return (
     <Card className="flex flex-col gap-3 hover:border-outline-bright transition-colors">
-      <header className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div className="w-11 h-11 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center shrink-0">
-            <CropIcon cropId={offer.cropId} className="w-6 h-6 text-on-surface" />
+      <header className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center shrink-0">
+            <CropIcon cropId={offer.cropId} className="w-5 h-5 sm:w-6 sm:h-6 text-on-surface" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-on-surface leading-snug line-clamp-3">{name}</h3>
-            <p className="text-sm text-on-surface-variant leading-snug">
+            <h3 className="font-semibold text-on-surface leading-snug line-clamp-3 break-words">{name}</h3>
+            <p className="text-sm text-on-surface-variant leading-snug break-words">
               {lang === 'bn' ? offer.farmerBn : offer.farmerEn} • {lang === 'bn' ? offer.districtBn : offer.districtEn}
             </p>
           </div>
@@ -30,13 +30,13 @@ export function OfferCard({ offer }) {
           {offer.cropType === 'processed' && <span className="inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 whitespace-nowrap text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950 dark:border-violet-800">{tx(STRINGS.crops.processed, lang)}</span>}
         </div>
       </header>
-      <div className="flex items-end justify-between gap-3">
+      <div className="flex items-end justify-between gap-2 sm:gap-3 flex-wrap">
         <div className="min-w-0">
           <p className="text-xl font-bold text-on-surface tabular-nums">
             {formatCurrency(offer.currentPricePerKg, lang)}
             <span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'কেজি' : 'kg'}</span>
           </p>
-          <p className="text-sm font-semibold text-on-surface tabular-nums mt-0.5">
+          <p className="text-sm font-semibold text-on-surface tabular-nums mt-0.5 break-words">
             {formatUnitQuantity(offer.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(offer.quantityKg * offer.currentPricePerKg, lang)}
           </p>
         </div>
@@ -44,8 +44,8 @@ export function OfferCard({ offer }) {
           {chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(1)}%
         </span>
       </div>
-      <footer className="pt-3 border-t border-outline flex items-center justify-between gap-3">
-        <span className="text-sm text-on-surface-variant">
+      <footer className="pt-3 border-t border-outline flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
+        <span className="text-sm text-on-surface-variant min-w-0">
           {tx(STRINGS.common.delivery, lang)}: {lang === 'bn' ? offer.deliveryShortBn : offer.deliveryShortEn}
         </span>
         <Link to={`/deal/${offer.id}`} className="min-h-[44px] px-4 rounded-lg bg-primary text-on-primary flex items-center gap-1.5 text-sm font-medium hover:opacity-95 shrink-0">

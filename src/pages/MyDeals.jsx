@@ -122,12 +122,12 @@ export function MyDeals() {
             <h3 className="font-bold text-on-surface">{tx(STRINGS.myDeals.allocationByProduce, lang)}</h3>
             {allocation.length === 0 && <p className="text-sm text-on-surface-variant">—</p>}
             {allocation.map((a) => (
-              <div key={a.en} className="flex items-center gap-3 text-sm">
-                <span className="w-24 shrink-0 text-on-surface truncate">{lang === 'bn' ? a.bn : a.en}</span>
-                <div className="flex-1 h-3 rounded-full bg-surface-container-high border border-outline overflow-hidden">
+              <div key={a.en} className="flex items-center gap-2 sm:gap-3 text-sm min-w-0">
+                <span className="w-20 sm:w-24 shrink-0 text-on-surface truncate">{lang === 'bn' ? a.bn : a.en}</span>
+                <div className="flex-1 min-w-0 h-3 rounded-full bg-surface-container-high border border-outline overflow-hidden">
                   <div className="h-full bg-primary rounded-full" style={{ width: `${Math.max(4, (a.value / allocMax) * 100)}%` }} />
                 </div>
-                <span className="w-24 text-right font-semibold text-on-surface tabular-nums shrink-0">{formatCurrency(a.value, lang)}</span>
+                <span className="w-20 sm:w-24 text-right font-semibold text-on-surface tabular-nums shrink-0">{formatCurrency(a.value, lang)}</span>
               </div>
             ))}
           </Card>
@@ -158,10 +158,10 @@ export function MyDeals() {
                 </button>
               ))}
             </div>
-            <div className="flex gap-1 p-1 rounded-lg bg-surface-container border border-outline" role="group" aria-label={tx(STRINGS.myDeals.period, lang)}>
+            <div className="flex flex-wrap gap-1 p-1 rounded-lg bg-surface-container border border-outline w-full sm:w-auto" role="group" aria-label={tx(STRINGS.myDeals.period, lang)}>
               {PERIODS.map((p) => (
                 <button key={p} type="button" aria-pressed={period === p} onClick={() => setPeriod(p)}
-                  className={`min-h-[40px] px-3 rounded-md text-sm font-medium ${period === p ? 'bg-surface-container-high border-outline-bright text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}>{p}</button>
+                  className={`min-h-[40px] flex-1 sm:flex-initial px-3 rounded-md text-sm font-medium ${period === p ? 'bg-surface-container-high border-outline-bright text-on-surface' : 'text-on-surface-variant hover:text-on-surface'}`}>{p}</button>
               ))}
             </div>
           </div>

@@ -21,9 +21,9 @@ function ContractRow({ c }) {
           <div className="w-11 h-11 rounded-lg bg-surface-container-high border border-outline flex items-center justify-center shrink-0">
             <CropIcon cropId={c.cropId} className="w-6 h-6 text-on-surface" />
           </div>
-          <div className="min-w-0">
-            <h3 className="font-semibold text-on-surface truncate">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
-            <p className="text-sm text-on-surface-variant tabular-nums">{formatUnitQuantity(c.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-semibold text-on-surface break-words">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
+            <p className="text-sm text-on-surface-variant tabular-nums break-words">{formatUnitQuantity(c.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
           </div>
         </div>
         <StatusLabel status={c.status === 'available' ? 'pending' : c.status} />

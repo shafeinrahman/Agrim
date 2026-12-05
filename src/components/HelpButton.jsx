@@ -9,7 +9,7 @@ export function HelpButton({ className = '' }) {
   const { openHelp } = useApp();
   return (
     <button type="button" onClick={openHelp} aria-label="Open help"
-      className={`min-h-[48px] min-w-[48px] rounded-md bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-outline-bright transition-colors ${className}`}>
+      className={`min-h-[44px] min-w-[44px] sm:min-h-[48px] sm:min-w-[48px] rounded-md bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-outline-bright transition-colors ${className}`}>
       <Headphones className="w-5 h-5" aria-hidden="true" />
     </button>
   );

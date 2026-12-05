@@ -53,7 +53,7 @@ export function PriceHistory() {
           <p className="text-on-surface-variant">{tx(STRINGS.prices.titleSub, lang)}</p>
         </div>
 
-        <section className="rounded-xl bg-surface-container border border-outline p-4 flex flex-col gap-3">
+        <section className="min-w-0 w-full rounded-xl bg-surface-container border border-outline p-3 sm:p-4 flex flex-col gap-3">
           <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
             {CROPS.map((c) => (
               <button key={c.id} type="button" aria-pressed={cropId === c.id}
@@ -74,7 +74,7 @@ export function PriceHistory() {
                 {DISTRICTS.map((d) => <option key={d.id} value={d.id}>{lang === 'bn' ? d.bn : d.en}</option>)}
               </select>
             </label>
-            <div className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.myDeals.period, lang)}
+            <div className="col-span-2 md:col-span-1 flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.myDeals.period, lang)}
               <div className="flex gap-1">
                 {PERIODS.map((p) => (
                   <button key={p} type="button" aria-pressed={period === p} onClick={() => setPeriod(p)}
@@ -99,7 +99,7 @@ export function PriceHistory() {
               </div>
             </div>
             <PriceChart series={shown} height={180} className="w-full" />
-            <div className="grid grid-cols-4 gap-2 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
               {[[STRINGS.prices.open, open], [STRINGS.prices.high, high], [STRINGS.prices.low, low], [STRINGS.prices.close, close]].map(([label, v], i) => (
                 <div key={i} className="rounded-lg bg-surface-container-high border border-outline p-2">
                   <p className="text-[11px] text-on-surface-variant">{tx(label, lang)}</p>

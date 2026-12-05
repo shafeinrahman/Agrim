@@ -1,12 +1,12 @@
 const VARIANT_CLASSES = {
   elevated:
-    'rounded-lg bg-surface-container border border-outline p-gutter-lg shadow-card',
+    'min-w-0 w-full max-w-full overflow-hidden rounded-lg bg-surface-container border border-outline p-4 sm:p-gutter-lg shadow-card',
   highlight:
-    'rounded-lg bg-surface-container border border-outline-bright p-gutter-lg shadow-card',
+    'min-w-0 w-full max-w-full overflow-hidden rounded-lg bg-surface-container border border-outline-bright p-4 sm:p-gutter-lg shadow-card',
   interactive:
-    'rounded-lg bg-surface-container border border-outline p-gutter-lg shadow-card transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-outline-bright',
+    'min-w-0 w-full max-w-full overflow-hidden rounded-lg bg-surface-container border border-outline p-4 sm:p-gutter-lg shadow-card transition-colors duration-state-change ease-state-change hover:bg-surface-container-high hover:border-outline-bright',
   subtle:
-    'rounded-lg bg-surface-container-high border border-outline p-gutter-md',
+    'min-w-0 w-full max-w-full overflow-hidden rounded-lg bg-surface-container-high border border-outline p-3 sm:p-gutter-md',
 };
 
 export function Card({

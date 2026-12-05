@@ -118,10 +118,10 @@ export function DealDetails() {
                       <StatusLabel status={matched.status} />
                     </div>
                   </header>
-                  <div className="grid grid-cols-3 gap-3 pt-3 border-t border-outline">
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.priceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.currentPricePerKg, lang)} <span className="text-xs font-normal text-on-surface-variant">/{lang === 'bn' ? 'কেজি' : 'kg'}</span></p></div>
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.qtyLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatUnitQuantity(matched.quantityKg, lang)}</p></div>
-                    <div><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.deliveryLabel, lang)}</p><p className="font-bold text-on-surface">{lang === 'bn' ? matched.deliveryFullBn : matched.deliveryFullEn}</p></div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3 border-t border-outline">
+                    <div className="min-w-0"><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.priceLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatCurrency(matched.currentPricePerKg, lang)} <span className="text-xs font-normal text-on-surface-variant">/{lang === 'bn' ? 'কেজি' : 'kg'}</span></p></div>
+                    <div className="min-w-0"><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.qtyLabel, lang)}</p><p className="font-bold text-on-surface tabular-nums">{formatUnitQuantity(matched.quantityKg, lang)}</p></div>
+                    <div className="col-span-2 sm:col-span-1 min-w-0"><p className="text-xs text-on-surface-variant">{tx(STRINGS.dealDetails.deliveryLabel, lang)}</p><p className="font-bold text-on-surface">{lang === 'bn' ? matched.deliveryFullBn : matched.deliveryFullEn}</p></div>
                   </div>
                   {/* Futures payment breakdown — margin now, balance on delivery. No full payment upfront. */}
                   <div className="rounded-lg bg-surface-container-high border border-outline p-3 flex flex-col gap-1.5">
@@ -179,7 +179,7 @@ export function DealDetails() {
                     <span className={`text-sm font-semibold tabular-nums ${chg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>{chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(1)}% (7d)</span>
                   </div>
                   <PriceChart series={hist} height={140} className="w-full" />
-                  <div className="grid grid-cols-4 gap-2 text-center">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                     {[[STRINGS.prices.open, open], [STRINGS.prices.high, high], [STRINGS.prices.low, low], [STRINGS.prices.close, close]].map(([label, v], i) => (
                       <div key={i} className="rounded-lg bg-surface-container-high border border-outline p-2">
                         <p className="text-[11px] text-on-surface-variant">{tx(label, lang)}</p>
@@ -242,7 +242,7 @@ export function DealDetails() {
                   <p className="text-sm text-on-surface-variant">{tx(STRINGS.alerts.body, lang)}</p>
                   <div className="flex gap-2 flex-wrap">
                     <input type="number" min="0" value={alertTarget} onChange={(e) => setAlertTarget(e.target.value)} placeholder={tx(STRINGS.alerts.target, lang)}
-                      className="min-h-[48px] flex-1 min-w-[140px] rounded-lg bg-surface border border-outline px-3 text-sm text-on-surface" />
+                      className="min-h-[48px] flex-1 min-w-0 w-full sm:min-w-[140px] rounded-lg bg-surface border border-outline px-3 text-sm text-on-surface" />
                     <select value={alertDir} onChange={(e) => setAlertDir(e.target.value)} className="min-h-[48px] rounded-lg bg-surface border border-outline px-3 text-sm text-on-surface">
                       <option value="above">{tx(STRINGS.alerts.above, lang)}</option>
                       <option value="below">{tx(STRINGS.alerts.below, lang)}</option>

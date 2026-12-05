@@ -101,12 +101,12 @@ export function TraderHome() {
             <h2 className="font-bold text-lg text-on-surface">{tx(STRINGS.home.allocation, lang)}</h2>
             <Card className="flex flex-col gap-2">
               {allocation.map((a) => (
-                <div key={a.en} className="flex items-center gap-3 text-sm">
-                  <span className="w-24 shrink-0 text-on-surface truncate">{lang === 'bn' ? a.bn : a.en}</span>
-                  <div className="flex-1 h-3 rounded-full bg-surface-container-high border border-outline overflow-hidden">
+                <div key={a.en} className="flex items-center gap-2 sm:gap-3 text-sm min-w-0">
+                  <span className="w-20 sm:w-24 shrink-0 text-on-surface truncate">{lang === 'bn' ? a.bn : a.en}</span>
+                  <div className="flex-1 min-w-0 h-3 rounded-full bg-surface-container-high border border-outline overflow-hidden">
                     <div className="h-full bg-primary rounded-full" style={{ width: `${Math.max(4, (a.value / allocMax) * 100)}%` }} />
                   </div>
-                  <span className="w-24 text-right font-semibold text-on-surface tabular-nums shrink-0">{formatCurrency(a.value, lang)}</span>
+                  <span className="w-20 sm:w-24 text-right font-semibold text-on-surface tabular-nums shrink-0">{formatCurrency(a.value, lang)}</span>
                 </div>
               ))}
             </Card>
@@ -191,15 +191,15 @@ export function TraderHome() {
 
         {/* Gainers / losers / most active */}
         <section className="grid gap-4 md:grid-cols-3">
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface flex items-center gap-2"><TrendingUp className="w-5 h-5 text-emerald-600" aria-hidden="true" />{tx(STRINGS.trading.gainersList, lang)}</h2>
             {gainers.map(moverRow)}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface flex items-center gap-2"><TrendingDown className="w-5 h-5 text-red-600" aria-hidden="true" />{tx(STRINGS.trading.losersList, lang)}</h2>
             {losers.map(moverRow)}
           </div>
-          <div className="flex flex-col gap-2">
+          <div className="flex flex-col gap-2 min-w-0">
             <h2 className="font-bold text-on-surface">{tx(STRINGS.home.mostActive, lang)}</h2>
             {mostActive.map((c) => (
               <Link key={c.id} to={`/deal/${c.id}`} className="rounded-xl bg-surface-container border border-outline p-4 flex items-center justify-between hover:border-outline-bright">

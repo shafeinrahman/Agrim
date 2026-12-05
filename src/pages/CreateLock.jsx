@@ -86,13 +86,13 @@ export function CreateLock() {
         {!isSuccess && step === 3 && (
           <section className="flex flex-col gap-4">
             {/* Quantity in kilograms */}
-            <div className="w-full rounded-xl bg-surface-container border border-outline p-5 flex items-center justify-between gap-4">
-              <button type="button" aria-label="Decrease quantity" onClick={() => setQtyKg((q) => Math.max(qtyMin, q - qtyStep))} className="min-h-[56px] min-w-[56px] rounded-lg bg-surface-container-high border border-outline flex items-center justify-center hover:border-outline-bright"><Minus className="w-5 h-5" aria-hidden="true" /></button>
-              <div className="text-center">
-                <span className="font-bold text-3xl text-on-surface tabular-nums block">{formatNumber(qtyKg, lang)} {lang === 'bn' ? 'কেজি' : 'kg'}</span>
+            <div className="w-full rounded-xl bg-surface-container border border-outline p-3 sm:p-5 flex items-center justify-between gap-2 sm:gap-4">
+              <button type="button" aria-label="Decrease quantity" onClick={() => setQtyKg((q) => Math.max(qtyMin, q - qtyStep))} className="min-h-[52px] min-w-[52px] sm:min-h-[56px] sm:min-w-[56px] rounded-lg bg-surface-container-high border border-outline flex items-center justify-center hover:border-outline-bright shrink-0"><Minus className="w-5 h-5" aria-hidden="true" /></button>
+              <div className="text-center min-w-0 flex-1">
+                <span className="font-bold text-2xl sm:text-3xl text-on-surface tabular-nums block break-words">{formatNumber(qtyKg, lang)} {lang === 'bn' ? 'কেজি' : 'kg'}</span>
                 <span className="text-sm text-on-surface-variant">{tx(STRINGS.common.quantity, lang)}</span>
               </div>
-              <button type="button" aria-label="Increase quantity" onClick={() => setQtyKg((q) => Math.min(qtyMax, q + qtyStep))} className="min-h-[56px] min-w-[56px] rounded-lg bg-primary text-on-primary flex items-center justify-center hover:opacity-95"><Plus className="w-5 h-5" aria-hidden="true" /></button>
+              <button type="button" aria-label="Increase quantity" onClick={() => setQtyKg((q) => Math.min(qtyMax, q + qtyStep))} className="min-h-[52px] min-w-[52px] sm:min-h-[56px] sm:min-w-[56px] rounded-lg bg-primary text-on-primary flex items-center justify-center hover:opacity-95 shrink-0"><Plus className="w-5 h-5" aria-hidden="true" /></button>
             </div>
 
             {/* Farmer-set price: suggested market price, editable */}
@@ -104,7 +104,7 @@ export function CreateLock() {
               <div className="flex items-center gap-2">
                 <span className="text-on-surface-variant font-semibold">৳</span>
                 <input type="number" min="1" value={priceEdited ? customPrice : suggestedPerKg} onChange={(e) => { setPriceEdited(true); setCustomPrice(e.target.value); }}
-                  className="min-h-[56px] flex-1 rounded-lg bg-surface border border-outline px-4 text-lg font-bold text-on-surface tabular-nums" aria-label={tx(STRINGS.createLock.yourPrice, lang)} />
+                  className="min-h-[56px] flex-1 min-w-0 rounded-lg bg-surface border border-outline px-4 text-lg font-bold text-on-surface tabular-nums" aria-label={tx(STRINGS.createLock.yourPrice, lang)} />
                 <span className="text-sm text-on-surface-variant">/ {lang === 'bn' ? 'কেজি' : 'kg'}</span>
               </div>
               <p className="text-xs text-on-surface-variant">{tx(STRINGS.createLock.priceWhy, lang)}</p>

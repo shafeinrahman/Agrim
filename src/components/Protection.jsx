@@ -33,16 +33,16 @@ export function AwaitingProtectionSection({ contracts }) {
         type="button"
         onClick={() => setSectionOpen((o) => !o)}
         aria-expanded={sectionOpen}
-        className="w-full rounded-xl bg-surface-container border border-outline p-4 flex items-center justify-between gap-3 text-left hover:border-outline-bright"
+        className="w-full rounded-xl bg-surface-container border border-outline p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left hover:border-outline-bright"
       >
         <span className="flex items-center gap-3 min-w-0">
           <ShieldCheck className="w-5 h-5 text-amber-600 shrink-0" aria-hidden="true" />
           <span className="min-w-0">
             <span className="font-bold text-on-surface block truncate">{tx(STRINGS.home.awaitingProtection, lang)}</span>
-            <span className="text-sm text-on-surface-variant block truncate">{tx(STRINGS.home.awaitingProtectionSub, lang)}</span>
+            <span className="text-sm text-on-surface-variant block break-words">{tx(STRINGS.home.awaitingProtectionSub, lang)}</span>
           </span>
         </span>
-        <span className="flex items-center gap-2 shrink-0">
+        <span className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950 dark:border-amber-800">
             {formatNumber(contracts.length, lang)} {lang === 'bn' ? 'চুক্তি' : 'contracts'} • {formatNumber(totalBids, lang)} {tx(STRINGS.protection.bidsReceived, lang)}
           </span>
@@ -69,9 +69,9 @@ export function AwaitingProtectionSection({ contracts }) {
                   type="button"
                   onClick={() => toggleContract(c.id)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-start justify-between gap-3 text-left"
+                  className="w-full flex items-start justify-between gap-3 flex-wrap sm:flex-nowrap text-left"
                 >
-                  <span>
+                  <span className="min-w-0 flex-1">
                     <span className="font-semibold text-on-surface block">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</span>
                     <span className="text-sm text-on-surface-variant block">
                       {formatUnitQuantity(c.quantityKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn} • {lang === 'bn' ? c.deliveryShortBn : c.deliveryShortEn}

@@ -80,7 +80,7 @@ export function Marketplace() {
         {/* Desktop: filter sidebar (left) + offer grid (right). Mobile: stacked, as before. */}
         <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:items-start lg:gap-6">
           {/* Robust search + filters — all actually filter the dummy data */}
-          <aside className="rounded-xl bg-surface-container border border-outline p-4 flex flex-col gap-3 lg:sticky lg:top-20" aria-label="Filters">
+          <aside className="min-w-0 w-full rounded-xl bg-surface-container border border-outline p-3 sm:p-4 flex flex-col gap-3 lg:sticky lg:top-20" aria-label="Filters">
             <div className="relative">
               <Search className="w-5 h-5 text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
               <input type="search" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={tx(STRINGS.marketplace.searchPlaceholder, lang)}
@@ -92,7 +92,7 @@ export function Marketplace() {
               <div className="grid grid-cols-3 gap-2">
                 {typeOptions.map((t) => (
                   <button key={t.id} type="button" aria-pressed={typeFilter === t.id} onClick={() => setTypeFilter(t.id)}
-                    className={`min-h-[48px] px-2 rounded-lg border text-sm font-medium ${typeFilter === t.id ? 'bg-primary text-on-primary border-primary' : 'bg-surface border-outline text-on-surface hover:border-outline-bright'}`}>
+                    className={`min-h-[44px] sm:min-h-[48px] px-1.5 sm:px-2 rounded-lg border text-xs sm:text-sm font-medium break-words ${typeFilter === t.id ? 'bg-primary text-on-primary border-primary' : 'bg-surface border-outline text-on-surface hover:border-outline-bright'}`}>
                     {tx(t.label, lang)}
                   </button>
                 ))}
@@ -108,26 +108,26 @@ export function Marketplace() {
                 </button>
               ))}
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-2">
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterVariety, lang)}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-2 min-w-0">
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.filterVariety, lang)}
                 <select value={varietyFilter} onChange={(e) => setVarietyFilter(e.target.value)} disabled={cropFilter === 'all'} className={selectCls}>
                   <option value="all">{tx(STRINGS.common.all, lang)}</option>
                   {varieties.map((v) => <option key={v.id} value={v.id}>{lang === 'bn' ? v.bn : v.en}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterDistrict, lang)}
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.filterDistrict, lang)}
                 <select value={districtFilter} onChange={(e) => setDistrictFilter(e.target.value)} className={selectCls}>
                   <option value="all">{tx(STRINGS.common.all, lang)}</option>
                   {DISTRICTS.map((d) => <option key={d.id} value={d.id}>{lang === 'bn' ? d.bn : d.en}</option>)}
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterMaxPrice, lang)}
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.filterMaxPrice, lang)}
                 <input type="number" min="0" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="৳/kg" className={inputCls} />
               </label>
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterMaxQty, lang)}
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.filterMaxQty, lang)}
                 <input type="number" min="0" value={maxQty} onChange={(e) => setMaxQty(e.target.value)} placeholder={lang === 'bn' ? 'কেজি' : 'kg'} className={inputCls} />
               </label>
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.filterDelivery, lang)}
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.filterDelivery, lang)}
                 <select value={deliveryWithin} onChange={(e) => setDeliveryWithin(e.target.value)} className={selectCls}>
                   <option value="any">{tx(STRINGS.marketplace.anyTime, lang)}</option>
                   <option value="45">≤ 45 {tx(STRINGS.marketplace.days, lang)}</option>
@@ -135,7 +135,7 @@ export function Marketplace() {
                   <option value="90">≤ 90 {tx(STRINGS.marketplace.days, lang)}</option>
                 </select>
               </label>
-              <label className="flex flex-col gap-1 text-xs text-on-surface-variant">{tx(STRINGS.marketplace.sort, lang)}
+              <label className="flex flex-col gap-1 text-xs text-on-surface-variant min-w-0">{tx(STRINGS.marketplace.sort, lang)}
                 <select value={sort} onChange={(e) => setSort(e.target.value)} className={selectCls}>
                   <option value="newest">{tx(STRINGS.marketplace.sortNewest, lang)}</option>
                   <option value="price-low">{tx(STRINGS.marketplace.sortPriceLow, lang)}</option>

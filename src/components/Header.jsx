@@ -19,8 +19,8 @@ export function Header({ backTo, title, showBrand = true, sticky = true }) {
     { to: '/help', label: STRINGS.nav.help },
   ];
   return (
-    <header className={`${sticky ? 'sticky top-0 z-30' : ''} bg-surface/95 backdrop-blur border-b border-outline`}>
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3">
+    <header className={`${sticky ? 'sticky top-0 z-30' : ''} bg-surface lg:bg-surface/95 lg:backdrop-blur border-b border-outline`}>
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3">
         {backTo ? (
           <div className="flex items-center gap-3 min-w-0">
             <Link to={backTo} aria-label="Go back" className="min-h-[44px] min-w-[44px] rounded-md bg-surface-container border border-outline flex items-center justify-center text-on-surface hover:border-outline-bright shrink-0">
@@ -42,7 +42,7 @@ export function Header({ backTo, title, showBrand = true, sticky = true }) {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <ThemeToggle />
           <LanguageToggle compact />
           <HelpButton />

@@ -20,10 +20,10 @@ export function DealCard({ deal, isCompleted = false, period = '3M' }) {
   const total = deal.quantityKg * deal.pricePerKg;
   return (
     <Card className="flex flex-col gap-3">
-      <header className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h2 className="font-semibold text-on-surface">{name}</h2>
-          <p className="text-sm text-on-surface-variant">
+      <header className="flex items-start justify-between gap-2 sm:gap-3">
+        <div className="min-w-0 flex-1">
+          <h2 className="font-semibold text-on-surface break-words">{name}</h2>
+          <p className="text-sm text-on-surface-variant break-words">
             {lang === 'bn' ? deal.farmerBn : deal.farmerEn} ({lang === 'bn' ? deal.districtBn : deal.districtEn}) • {formatUnitQuantity(deal.quantityKg, lang)}
           </p>
         </div>
@@ -33,19 +33,24 @@ export function DealCard({ deal, isCompleted = false, period = '3M' }) {
         </div>
       </header>
       <PriceChart series={slicePeriod(deal.history, period)} height={64} className="w-full" />
-      <div className="grid grid-cols-3 gap-2 text-center">
-        <div className="rounded-lg bg-surface-container-high border border-outline p-2">
-          <p className="text-[11px] text-on-surface-variant">{tx(STRINGS.myDeals.boughtAt, lang)}</p>
-          <p className="font-semibold text-on-surface tabular-nums text-sm">{deal.purchasePricePerKg ? formatCurrency(deal.purchasePricePerKg, lang) : '—'}</p>
+      <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center">
+        <div className="rounded-lg bg-surface-container-high border border-outline p-1.5 sm:p-2 min-w-0">
+          <p className="text-[11px] text-on-surface-variant truncate">{tx(STRINGS.myDeals.boughtAt, lang)}</p>
+          <p className="font-semibold text-on-surface tabular-nums text-xs sm:text-sm">{deal.purchasePricePerKg ? formatCurrency(deal.purchasePricePerKg, lang) : '—'}</p>
         </div>
-        <div className="rounded-lg bg-surface-container-high border border-outline p-2">
-          <p className="text-[11px] text-on-surface-variant">{tx(STRINGS.myDeals.currentPrice, lang)}</p>
-          <p className="font-semibold text-on-surface tabular-nums text-sm">{formatCurrency(deal.currentPricePerKg, lang)}</p>
+        <div className="rounded-lg bg-surface-container-high border border-outline p-1.5 sm:p-2 min-w-0">
+          <p className="text-[11px] text-on-surface-variant truncate">{tx(STRINGS.myDeals.currentPrice, lang)}</p>
+          <p className="font-semibold text-on-surface tabular-nums text-xs sm:text-sm">{formatCurrency(deal.currentPricePerKg, lang)}</p>
         </div>
-        <div className={`rounded-lg border p-2 ${profit && profit.total >= 0 ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800' : 'bg-red-50 border-red-200 dark:bg-red-950 dark:border-red-800'}`}>
-          <p className="text-[11px] text-on-surface-variant">{tx(STRINGS.myDeals.profitLoss, lang)}</p>
-          <p className={`font-semibold tabular-nums text-sm ${profit && profit.total >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}>
-            {profit ? `${profit.total >= 0 ? '+' : ''}${formatCurrency(profit.total, lang)} (${profit.pct.toFixed(1)}%)` : '—'}
+        <div className={`rounded-lg border p-1.5 sm:p-2 min-w-0 ${profit && profit.total >= 0 ? 'bg-emerald-50 border-emerald-200 dark:bg-emerald-950 dark:border-emerald-800' : 'bg-red-50 border-red-200 dark:bg-red-950 dark:border-red-800'}`}>
+          <p className="text-[11px] text-on-surface-variant truncate">{tx(STRINGS.myDeals.profitLoss, lang)}</p>
+          <p className={`font-semibold tabular-nums text-xs sm:text-sm leading-tight ${profit && profit.total >= 0 ? 'text-emerald-700 dark:text-emerald-300' : 'text-red-700 dark:text-red-300'}`}>
+            {profit ? (
+              <>
+                <span className="block">{profit.total >= 0 ? '+' : ''}{formatCurrency(profit.total, lang)}</span>
+                <span className="block text-[11px] font-medium">({profit.pct.toFixed(1)}%)</span>
+              </>
+            ) : '—'}
           </p>
         </div>
       </div>
