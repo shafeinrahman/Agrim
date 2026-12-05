@@ -255,7 +255,7 @@ export const STRINGS = {
   dealDetails: {
     header: { bn: 'চুক্তির বিবরণ', en: 'Contract Details' },
     qtyLabel: { bn: 'পরিমাণ', en: 'Quantity' },
-    priceLabel: { bn: 'পাকা দাম', en: 'Locked price' },
+    priceLabel: { bn: 'দাম', en: 'Price' },
     currentPriceLabel: { bn: 'বর্তমান বাজার দাম', en: 'Current market price' },
     totalPrefix: { bn: 'মোট', en: 'Total' },
     deliveryLabel: { bn: 'ডেলিভারির তারিখ', en: 'Delivery date' },

@@ -169,7 +169,7 @@ export function TraderHome() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="font-semibold text-on-surface truncate">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
-                        <p className="text-sm text-on-surface-variant tabular-nums">{formatUnitQuantity(c.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
+                        <p className="text-sm text-on-surface-variant tabular-nums">{formatUnitQuantity(c.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(c.quantityKg * c.currentPricePerKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0"><WatchStar contractId={c.id} size="sm" /><StatusLabel status={c.status} /></div>

@@ -36,11 +36,8 @@ export function OfferCard({ offer }) {
             {formatCurrency(offer.currentPricePerKg, lang)}
             <span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'কেজি' : 'kg'}</span>
           </p>
-          <p className="text-sm text-on-surface-variant tabular-nums">
-            {tx(STRINGS.dealDetails.priceLabel, lang)}: {formatCurrency(offer.pricePerKg, lang)}/{lang === 'bn' ? 'কেজি' : 'kg'}
-          </p>
           <p className="text-sm font-semibold text-on-surface tabular-nums mt-0.5">
-            {formatUnitQuantity(offer.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(offer.quantityKg * offer.pricePerKg, lang)}
+            {formatUnitQuantity(offer.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(offer.quantityKg * offer.currentPricePerKg, lang)}
           </p>
         </div>
         <span className={`text-sm font-semibold tabular-nums shrink-0 ${chg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
