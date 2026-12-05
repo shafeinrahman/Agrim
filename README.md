@@ -14,7 +14,6 @@ A **future** is a legally binding contract locking in a fixed price today for a 
 
 How it works: a farmer locks a price before harvest by creating a contract (crop, variety, quantity, price, delivery date). Buyers compete for it on an open marketplace, paying a 20% margin deposit held in escrow; the remaining 80% is paid on delivery day, after the produce is quality-checked. Contracts stay tradable until settlement, and every contract is covered by a local protection agency with insurance-backed crop-loss protection. The interface is Bangla-first, with a one-tap English toggle, so farmers can use it with help from trusted local agents.
 
-**Competition category:** Microfinance & Financial Inclusion
 
 ---
 
