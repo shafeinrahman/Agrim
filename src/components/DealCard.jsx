@@ -27,7 +27,10 @@ export function DealCard({ deal, isCompleted = false, period = '3M' }) {
             {lang === 'bn' ? deal.farmerBn : deal.farmerEn} ({lang === 'bn' ? deal.districtBn : deal.districtEn}) • {formatUnitQuantity(deal.quantityMaunds, lang)}
           </p>
         </div>
-        <StatusLabel status={deal.status} />
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          <StatusLabel status={deal.status} />
+          {deal.cropType === 'processed' && <span className="inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 whitespace-nowrap text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950 dark:border-violet-800">{tx(STRINGS.crops.processed, lang)}</span>}
+        </div>
       </header>
       <PriceChart series={slicePeriod(deal.history, period)} height={64} className="w-full" />
       <div className="grid grid-cols-3 gap-2 text-center">

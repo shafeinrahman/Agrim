@@ -11,6 +11,39 @@
 
 ---
 
+## Update notes — logo (Concept 4), jute products, desktop layout
+
+### Logo — Concept 4, “Twin-Leaf A / Price Line”
+- Source: `agrim_selected_logo_sheet_concept_4.html` (Concept 4 only — no new design, proportions unchanged: viewBox `0 0 64 64`, two leaf paths + the `M16 39 H48` price line, stroke-width `5.5`).
+- Component: `src/components/Logo.jsx` — `<Logo />` with inline SVG and variants `symbol` (mark only), `lockup` (mark + “Agrim” with “অগ্রিম” beneath, real text), `stacked`, and `icon` (green rounded tile, sheet (c)). `<LogoMark />` is the mark alone. A small-size variant uses the sheet's own 16px paths (inset leaves, stroke-width `6`) so the mark stays recognisable at 16px and in a single colour.
+- Colour: the mark uses `currentColor` + the project's own green (`text-primary` = `var(--color-primary)`: `#15803d` light / `#22c55e` dark — the sheet's `#16A34A` / `#22C55E`). Wordmark text uses `text-on-surface` (dark ink in light mode, white in dark mode).
+- The old lock icon (`lucide-react` `Lock`) as a logo is replaced in the header (`Header.jsx`) and the welcome screen (`Welcome.jsx`). `Lock` is still used for status labels (`StatusLabel.jsx`) — that is a status icon, not the logo.
+- Favicon: `public/favicon.svg` (single-colour mark, `#16A34A`, with a `prefers-color-scheme: dark` override to `#22C55E`), `public/favicon-32.png` (32px, transparent background), `public/apple-touch-icon.png` (180×180, white mark on green). Linked from `index.html` with relative paths so they work under the Vite `base: './'` build.
+
+### New crops (in `src/data/mockData.js`, `CROPS`)
+- **Raw jute fiber / কাঁচা পাট (Paat)** — `id: raw-jute`, `type: raw`, sold in maunds. Varieties are grades: Grade A ৳92/kg, Grade B ৳82/kg, Grade C ৳70/kg. **Placeholder:** the grade labels are simple `Grade A / B / C` on purpose — rename them in `mockData.js` (search `grade-a`). Growing districts: Faridpur, Kushtia, Rajshahi, Jessore (Faridpur + Rajshahi were added to `DISTRICTS`). Typical buyers: private jute mills and export houses.
+- **Jute yarn & twine / পাটের সুতা ও দড়ি** — `id: jute-yarn`, `type: processed`, sold by kg or bale. Varieties: Jute Yarn ৳148/kg, Jute Twine ৳168/kg. Shows a violet **Processed** badge (OfferCard, DealCard, Create Contract tiles, deal details) and the note “Stores safely, lower spoilage risk” on its deal-detail card, with a small 7-day price chart. Raw jute's deal-detail card shows its buyers and growing districts instead.
+- Icons: `src/components/CropIcon.jsx` — hand-drawn stroke SVGs in the same 24×24 stroke style as the lucide crop icons (tied fibre bundle for raw jute, twine ball for yarn).
+- Sample data: 2 hardcoded deals per new crop in `BASE_CONTRACTS` — raw jute: `deal-arif-rawjute-a` (Grade A, Faridpur, available) + `deal-momena-rawjute-b` (Grade B, Kushtia, held); jute yarn: `deal-shafiq-yarn-twine` (Twine, Jessore, available) + `deal-bilkis-yarn` (Yarn, Rajshahi, held). The deterministic generated pool also covers both crops, and `PRICE_SERIES` gives both a 90-day history, so Price History, the ticker and the deal charts include them automatically.
+- Marketplace filter: a **Raw crops / Processed** segmented filter (`STRINGS.marketplace.filterType`) sits above the crop chips and filters by `cropType`; every existing crop is `type: raw`.
+- Strings: all new copy is Bangla-first in `src/i18n/strings.js` (`STRINGS.crops`, `STRINGS.marketplace.filterType/typeAll/typeRaw/typeProcessed`, `STRINGS.welcome.sampleContract/todayPrices/howTitle/howStep*/featuredTitle/browseCrops`).
+
+### Desktop responsive (mobile below 768px is unchanged)
+- Breakpoints: mobile < 768px, tablet 768–1023px, desktop ≥ 1024px. Content max width `max-w-7xl` (1280px), centred, on the header and all wide pages.
+- Top nav: the existing desktop `Header` pill nav (Home, Offers, Trading, Price History, My Deals, Help + theme + language toggles) is kept; the welcome screen gains the same nav on desktop (Home, Offers, My Deals, Help). `BottomNav` stays mobile-only (`lg:hidden`).
+- Homepage (`Welcome.jsx`): desktop hero is two columns — headline, tagline and the two role cards on the left; a sample contract card (existing `OfferCard`) and a today's-prices card (existing `PriceChart` sparklines) on the right. Below the hero, desktop-only sections: crop tiles (5 columns), how-it-works (3 across), featured offers (3 columns, existing `OfferCard`s).
+- Marketplace: filter sidebar on the left (sticky on desktop, crop chips stack vertically) and the offer grid on the right (2 columns tablet, 3 columns at `xl`).
+- Deal details: two columns on desktop — summary, timeline and charts on the left; the confirm panel as a sticky card on the right (the same panel is rendered in-flow on mobile; only one is visible at a time).
+- Forms (`CreateLock`, Help contact form) are capped at `max-w-[35rem]` (~560px) and centred. Tap targets stay ≥ 48px, form controls are at least 16px, and the base focus-visible outline and hover states are unchanged. `index.css` already clips horizontal overflow on `html, body, #root`; the ticker and filter chips scroll internally only.
+
+### Placeholders / things left for Finn
+- Grade labels for raw jute (`Grade A / B / C`) — rename in `src/data/mockData.js`.
+- Jute yarn is sold “by kg or bale”, but contracts in this codebase are still stored in maunds internally (1 maund = 37.32 kg); a bale weight was not invented — the yarn deals use maunds with the per-kg price shown. If bales have a standard weight, add a `baleKg` field to the yarn crop and surface it in `CreateLock` / `DealDetails`.
+- The violet Processed badge colour is new (no violet existed in the palette); it was chosen so processed products are unmistakable next to the sky-blue Verified badge.
+- Small (14px) secondary/meta labels were kept as designed; only body text and form controls are 16px+.
+
+---
+
 ## 2. V3 Web Application — Tech Stack, Data Rules & Global Features
 
 - **Frontend Stack:** React 18, Vite, React Router (`HashRouter`), Tailwind CSS, `lucide-react` icons. (Frontend prototype using deterministic mock data in `src/data/mockData.js`; no backend required.)

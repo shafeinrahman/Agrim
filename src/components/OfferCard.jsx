@@ -19,13 +19,16 @@ export function OfferCard({ offer }) {
             <CropIcon cropId={offer.cropId} className="w-6 h-6 text-on-surface" />
           </div>
           <div className="min-w-0">
-            <h3 className="font-semibold text-on-surface truncate">{name}</h3>
-            <p className="text-sm text-on-surface-variant truncate">
+            <h3 className="font-semibold text-on-surface leading-snug line-clamp-3">{name}</h3>
+            <p className="text-sm text-on-surface-variant leading-snug">
               {lang === 'bn' ? offer.farmerBn : offer.farmerEn} • {lang === 'bn' ? offer.districtBn : offer.districtEn}
             </p>
           </div>
         </div>
-        {offer.verified && <StatusLabel status="verified" />}
+        <div className="flex flex-col items-end gap-1.5 shrink-0">
+          {offer.verified && <StatusLabel status="verified" />}
+          {offer.cropType === 'processed' && <span className="inline-flex items-center px-2.5 py-1 rounded-full border text-xs font-medium shrink-0 whitespace-nowrap text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950 dark:border-violet-800">{tx(STRINGS.crops.processed, lang)}</span>}
+        </div>
       </header>
       <div className="flex items-end justify-between gap-3">
         <div>

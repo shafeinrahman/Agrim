@@ -39,12 +39,14 @@ export const DISTRICTS = [
   { id: 'jessore', bn: 'যশোর', en: 'Jessore' },
   { id: 'dinajpur', bn: 'দিনাজপুর', en: 'Dinajpur' },
   { id: 'kushtia', bn: 'কুষ্টিয়া', en: 'Kushtia' },
+  { id: 'faridpur', bn: 'ফরিদপুর', en: 'Faridpur' },
+  { id: 'rajshahi', bn: 'রাজশাহী', en: 'Rajshahi' },
 ];
 
 // Few dummy examples per produce — demo only, NOT exhaustive.
 export const CROPS = [
   {
-    id: 'rice', nameBn: 'ধান', nameEn: 'Rice', icon: 'rice',
+    id: 'rice', nameBn: 'ধান', nameEn: 'Rice', icon: 'rice', type: 'raw',
     varieties: [
       { id: 'dhan28', bn: 'ব্রি ধান-২৮', en: 'BRRI Dhan-28', basePerKg: 37 },
       { id: 'dhan29', bn: 'ব্রি ধান-২৯', en: 'BRRI Dhan-29', basePerKg: 39 },
@@ -53,7 +55,7 @@ export const CROPS = [
     ],
   },
   {
-    id: 'potato', nameBn: 'আলু', nameEn: 'Potato', icon: 'potato',
+    id: 'potato', nameBn: 'আলু', nameEn: 'Potato', icon: 'potato', type: 'raw',
     varieties: [
       { id: 'diamant', bn: 'ডায়মন্ড', en: 'Diamant', basePerKg: 31.25 },
       { id: 'cardinal', bn: 'কার্ডিনাল', en: 'Cardinal', basePerKg: 29 },
@@ -61,7 +63,7 @@ export const CROPS = [
     ],
   },
   {
-    id: 'onion', nameBn: 'পেঁয়াজ', nameEn: 'Onion', icon: 'onion',
+    id: 'onion', nameBn: 'পেঁয়াজ', nameEn: 'Onion', icon: 'onion', type: 'raw',
     varieties: [
       { id: 'taherpuri', bn: 'তাহেরপুরী', en: 'Taherpuri', basePerKg: 60 },
       { id: 'bari1', bn: 'বারি পেঁয়াজ-১', en: 'BARI Piaz-1', basePerKg: 58 },
@@ -69,35 +71,60 @@ export const CROPS = [
     ],
   },
   {
-    id: 'jute', nameBn: 'পাট', nameEn: 'Jute', icon: 'jute',
+    id: 'jute', nameBn: 'পাট', nameEn: 'Jute', icon: 'jute', type: 'raw',
     varieties: [
       { id: 'tosha', bn: 'তোষা', en: 'Tosha', basePerKg: 77.5 },
       { id: 'white', bn: 'সাদা পাট', en: 'White Jute', basePerKg: 72 },
     ],
   },
+  // ── NEW: raw jute fibre — sold in maunds, graded A / B / C ──────────────
+  // PLACEHOLDER: the grade labels below (Grade A / B / C) are intentionally
+  // simple so Finn can rename them (e.g. to local grade names) in this file.
   {
-    id: 'wheat', nameBn: 'গম', nameEn: 'Wheat', icon: 'wheat',
+    id: 'raw-jute', nameBn: 'কাঁচা পাট', nameEn: 'Raw Jute Fiber (Paat)', icon: 'raw-jute', type: 'raw',
+    unit: 'maund', unitBn: 'মণ',
+    districts: ['faridpur', 'kushtia', 'rajshahi', 'jessore'],
+    buyersBn: 'বেসরকারি পাটকল ও রপ্তানি প্রতিষ্ঠান', buyersEn: 'Private jute mills and export houses',
+    varieties: [
+      { id: 'grade-a', bn: 'গ্রেড A', en: 'Grade A', basePerKg: 92 },
+      { id: 'grade-b', bn: 'গ্রেড B', en: 'Grade B', basePerKg: 82 },
+      { id: 'grade-c', bn: 'গ্রেড C', en: 'Grade C', basePerKg: 70 },
+    ],
+  },
+  // ── NEW: jute yarn & twine — semi-processed, sold by kg or bale ─────────
+  {
+    id: 'jute-yarn', nameBn: 'পাটের সুতা ও দড়ি', nameEn: 'Jute Yarn & Twine', icon: 'jute-yarn', type: 'processed',
+    unit: 'kg/bale', unitBn: 'কেজি/বেল',
+    storageBn: 'নিরাপদে সংরক্ষণ করা যায় — পচনের ঝুঁকি কম', storageEn: 'Stores safely, lower spoilage risk',
+    buyersBn: 'দড়ি-কারখানা, প্যাকেজিং ও রপ্তানি প্রতিষ্ঠান', buyersEn: 'Twine factories, packaging and export houses',
+    varieties: [
+      { id: 'yarn', bn: 'পাটের সুতা', en: 'Jute Yarn', basePerKg: 148 },
+      { id: 'twine', bn: 'পাটের দড়ি', en: 'Jute Twine', basePerKg: 168 },
+    ],
+  },
+  {
+    id: 'wheat', nameBn: 'গম', nameEn: 'Wheat', icon: 'wheat', type: 'raw',
     varieties: [
       { id: 'gom30', bn: 'বারি গম-৩০', en: 'BARI Gom-30', basePerKg: 41 },
       { id: 'shatabdi', bn: 'শতাব্দী', en: 'Shatabdi', basePerKg: 38 },
     ],
   },
   {
-    id: 'lentil', nameBn: 'মসুর ডাল', nameEn: 'Lentil (Masur)', icon: 'lentil',
+    id: 'lentil', nameBn: 'মসুর ডাল', nameEn: 'Lentil (Masur)', icon: 'lentil', type: 'raw',
     varieties: [
       { id: 'masur', bn: 'দেশি মসুর', en: 'Deshi Masur', basePerKg: 110 },
       { id: 'bari-masur8', bn: 'বারি মসুর-৮', en: 'BARI Masur-8', basePerKg: 105 },
     ],
   },
   {
-    id: 'chilli', nameBn: 'মরিচ', nameEn: 'Chilli', icon: 'chilli',
+    id: 'chilli', nameBn: 'মরিচ', nameEn: 'Chilli', icon: 'chilli', type: 'raw',
     varieties: [
       { id: 'green', bn: 'কাঁচা মরিচ', en: 'Green Chilli', basePerKg: 90 },
       { id: 'dry-red', bn: 'শুকনো লাল মরিচ', en: 'Dry Red Chilli', basePerKg: 220 },
     ],
   },
   {
-    id: 'tomato', nameBn: 'টমেটো', nameEn: 'Tomato', icon: 'tomato',
+    id: 'tomato', nameBn: 'টমেটো', nameEn: 'Tomato', icon: 'tomato', type: 'raw',
     varieties: [
       { id: 'bari14', bn: 'বারি টমেটো-১৪', en: 'BARI Tomato-14', basePerKg: 22 },
       { id: 'roma', bn: 'রোমা', en: 'Roma', basePerKg: 25 },
@@ -153,6 +180,7 @@ function contract(o) {
   return {
     ...o,
     cropBn: crop.nameBn, cropEn: crop.nameEn,
+    cropType: crop.type || 'raw', cropUnit: crop.unit || 'maund',
     varietyBn: variety.bn, varietyEn: variety.en,
     districtBn: district.bn, districtEn: district.en,
     pricePerKg: Math.round((o.pricePerMaund / KG_PER_MAUND) * 100) / 100,
@@ -173,6 +201,15 @@ const BASE_CONTRACTS = [
   contract({ id: 'deal-rahima-cardinal', cropId: 'potato', varietyId: 'cardinal', farmerBn: 'রহিমা', farmerEn: 'Rahima', farmerId: 'rahima', districtId: 'jessore', pricePerMaund: 1160, currentPricePerKg: 26.5, purchasePricePerKg: 27, quantityMaunds: 50, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 11, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 83 }),
   contract({ id: 'deal-salma-jute', cropId: 'jute', varietyId: 'tosha', farmerBn: 'সালমা', farmerEn: 'Salma', farmerId: 'salma', districtId: 'kushtia', pricePerMaund: 3100, currentPricePerKg: 79, purchasePricePerKg: 74, quantityMaunds: 35, deliveryDate: '2027-01-10', deliveryShortBn: '১০ জানু', deliveryShortEn: '10 Jan', deliveryFullBn: '১০ জানুয়ারি ২০২৭', deliveryFullEn: '10 Jan 2027', status: 'completed', holderId: 'tanvir', holderBn: 'তানভীর আহমেদ', holderEn: 'Tanvir Ahmed', verified: true, tradable: false, volume: 5, tab: 'completed', timelineStep: 4, agencyId: 'delta', protectionFeePct: 2, seed: 91 }),
   contract({ id: 'deal-nasrin-rice', cropId: 'rice', varietyId: 'miniket', farmerBn: 'নাসরিন', farmerEn: 'Nasrin', farmerId: 'nasrin', districtId: 'dinajpur', pricePerMaund: 1680, currentPricePerKg: 44, purchasePricePerKg: 40, quantityMaunds: 50, deliveryDate: '2027-01-04', deliveryShortBn: '০৪ জানু', deliveryShortEn: '04 Jan', deliveryFullBn: '০৪ জানুয়ারি ২০২৭', deliveryFullEn: '04 Jan 2027', status: 'completed', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: false, volume: 8, tab: 'completed', timelineStep: 4, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 97 }),
+  // ── NEW: sample raw-jute + jute-yarn deals (2 per crop) ───────────────
+  // Raw jute, Grade A — Faridpur, available on the market.
+  contract({ id: 'deal-arif-rawjute-a', cropId: 'raw-jute', varietyId: 'grade-a', farmerBn: 'আরিফ', farmerEn: 'Arif', farmerId: 'arif', districtId: 'faridpur', pricePerMaund: 3430, currentPricePerKg: 92, purchasePricePerKg: null, quantityMaunds: 45, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 5, tab: 'active', timelineStep: 1, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 113 }),
+  // Raw jute, Grade B — Kushtia, already bought (in My Deals).
+  contract({ id: 'deal-momena-rawjute-b', cropId: 'raw-jute', varietyId: 'grade-b', farmerBn: 'মোমেনা', farmerEn: 'Momena', farmerId: 'momena', districtId: 'kushtia', pricePerMaund: 3060, currentPricePerKg: 84, purchasePricePerKg: 76, quantityMaunds: 30, deliveryDate: '2027-03-30', deliveryShortBn: '৩০ মার্চ', deliveryShortEn: '30 Mar', deliveryFullBn: '৩০ মার্চ ২০২৭', deliveryFullEn: '30 Mar 2027', status: 'held', holderId: 'rahim', holderBn: 'রহিম উদ্দিন', holderEn: 'Rahim Uddin', verified: true, tradable: true, volume: 8, tab: 'active', timelineStep: 2, agencyId: 'padma', protectionFeePct: 3, seed: 127 }),
+  // Jute twine — Jessore, available. Sold by kg/bale (32 maunds ≈ 1,194 kg).
+  contract({ id: 'deal-shafiq-yarn-twine', cropId: 'jute-yarn', varietyId: 'twine', farmerBn: 'শফিক', farmerEn: 'Shafiq', farmerId: 'shafiq', districtId: 'jessore', pricePerMaund: 6270, currentPricePerKg: 168, purchasePricePerKg: null, quantityMaunds: 32, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'available', holderId: null, verified: true, tradable: false, volume: 4, tab: 'active', timelineStep: 1, agencyId: 'delta', protectionFeePct: 2, seed: 139 }),
+  // Jute yarn — Rajshahi, already bought (in My Deals).
+  contract({ id: 'deal-bilkis-yarn', cropId: 'jute-yarn', varietyId: 'yarn', farmerBn: 'বিলকিস', farmerEn: 'Bilkis', farmerId: 'bilkis', districtId: 'rajshahi', pricePerMaund: 5520, currentPricePerKg: 152, purchasePricePerKg: 138, quantityMaunds: 25, deliveryDate: '2027-03-22', deliveryShortBn: '২২ মার্চ', deliveryShortEn: '22 Mar', deliveryFullBn: '২২ মার্চ ২০২৭', deliveryFullEn: '22 Mar 2027', status: 'held', holderId: 'nusrat', holderBn: 'নুসরাত জাহান', holderEn: 'Nusrat Jahan', verified: true, tradable: true, volume: 6, tab: 'active', timelineStep: 2, agencyId: 'saferoute', protectionFeePct: 2.5, seed: 151 }),
   // ── Awaiting protection: NOT on the market yet ──
   contract({ id: 'deal-abdul-wheat', cropId: 'wheat', varietyId: 'gom30', farmerBn: 'আবদুল', farmerEn: 'Abdul', farmerId: 'abdul', districtId: 'dinajpur', pricePerMaund: 1640, currentPricePerKg: 42, purchasePricePerKg: null, quantityMaunds: 80, deliveryDate: '2027-04-10', deliveryShortBn: '১০ এপ্রিল', deliveryShortEn: '10 Apr', deliveryFullBn: '১০ এপ্রিল ২০২৭', deliveryFullEn: '10 Apr 2027', status: 'awaiting-protection', holderId: null, verified: true, tradable: false, volume: 0, tab: 'active', timelineStep: 1, seed: 103,
     bids: [

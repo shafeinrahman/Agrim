@@ -59,6 +59,19 @@ export const STRINGS = {
     openHelpPage: { bn: 'সাহায্য পাতা খুলুন', en: 'Open help page' },
   },
 
+  crops: {
+    processed: { bn: 'প্রক্রিয়াজাত', en: 'Processed' },
+    raw: { bn: 'কাঁচা ফসল', en: 'Raw crop' },
+    rawCrops: { bn: 'কাঁচা ফসল', en: 'Raw crops' },
+    processedCrops: { bn: 'প্রক্রিয়াজাত পণ্য', en: 'Processed' },
+    storageSafe: { bn: 'নিরাপদে সংরক্ষণ করা যায় — পচনের ঝুঁকি কম', en: 'Stores safely, lower spoilage risk' },
+    buyers: { bn: 'সাধারণ ক্রেতা', en: 'Typical buyers' },
+    growingDistricts: { bn: 'উৎপাদনকারী জেলা', en: 'Growing districts' },
+    soldBy: { bn: 'বিক্রির একক', en: 'Sold by' },
+    last7Days: { bn: 'গত ৭ দিনের দাম', en: 'Price — last 7 days' },
+    gradeNote: { bn: 'গ্রেড A / B / C — নাম বদলানো যাবে', en: 'Grades A / B / C — labels can be edited' },
+  },
+
   welcome: {
     choosePrompt: { bn: 'আপনি কী করতে চান?', en: 'Choose your role' },
     farmer: { bn: 'কৃষক', en: 'Farmer' },
@@ -70,6 +83,17 @@ export const STRINGS = {
     insuranceNote: { bn: 'প্রতিটি চুক্তি সুরক্ষা সংস্থার আওতায় আছে — পরিবহনে কিছু গেলে বীমার টাকা পাবেন।', en: 'Every contract is covered by a protection agency — insurance payout if anything goes wrong in transit.' },
     marketNote: { bn: 'লাইভ বাজার দর', en: 'Live market prices' },
     demoNote: { bn: 'ডেমো সংস্করণ — সব তথ্য নমুনা', en: 'Demo version — all data is sample' },
+    sampleContract: { bn: 'নমুনা চুক্তি', en: 'Sample contract' },
+    todayPrices: { bn: 'আজকের দাম', en: "Today's prices" },
+    howTitle: { bn: 'কীভাবে কাজ করে', en: 'How it works' },
+    howStep1Title: { bn: '১. দাম পাকা করুন', en: '1. Lock the price' },
+    howStep1Body: { bn: 'ফসল তোলার আগেই দাম ঠিক করে চুক্তি তৈরি করুন।', en: 'Set the price and create a contract before harvest.' },
+    howStep2Title: { bn: '২. সুরক্ষা নিন', en: '2. Get protection' },
+    howStep2Body: { bn: 'সুরক্ষা সংস্থা চুক্তিটি যাচাই করে কভারেজ দেয়।', en: 'A protection agency verifies the contract and covers it.' },
+    howStep3Title: { bn: '৩. কিনুন ও বেচুন', en: '3. Buy and trade' },
+    howStep3Body: { bn: 'ক্রেতারা চুক্তি কেনেন — ডেলিভারি পর্যন্ত আবার বিক্রিও করতে পারেন।', en: 'Buyers buy the contract — and can resell it until delivery.' },
+    featuredTitle: { bn: 'আজকের সেরা অফার', en: 'Featured offers today' },
+    browseCrops: { bn: 'ফসল দেখুন', en: 'Browse crops' },
   },
 
   nav: {
@@ -193,6 +217,10 @@ export const STRINGS = {
     days: { bn: 'দিন', en: 'days' },
     anyTime: { bn: 'যেকোনো সময়', en: 'Any time' },
     results: { bn: 'টি অফার', en: 'offers' },
+    filterType: { bn: 'ধরন', en: 'Type' },
+    typeAll: { bn: 'সব ধরন', en: 'All types' },
+    typeRaw: { bn: 'কাঁচা ফসল', en: 'Raw crops' },
+    typeProcessed: { bn: 'প্রক্রিয়াজাত', en: 'Processed' },
     showMore: { bn: 'আরও অফার দেখান', en: 'Show more offers' },
     showing: { bn: 'দেখানো হচ্ছে', en: 'Showing' },
     of: { bn: 'টির মধ্যে', en: 'of' },

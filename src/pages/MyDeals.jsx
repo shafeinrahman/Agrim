@@ -54,7 +54,7 @@ export function MyDeals() {
     <div className="min-h-screen bg-surface text-on-surface">
       <Header />
       <TickerStrip />
-      <main className="max-w-6xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
         <div>
           <h1 className="font-bold text-2xl text-on-surface">{tx(STRINGS.myDeals.title, lang)}</h1>
           <p className="text-on-surface-variant">{tx(STRINGS.myDeals.titleSub, lang)}</p>
@@ -168,7 +168,7 @@ export function MyDeals() {
 
           <h2 className="font-bold text-lg text-on-surface">{tx(STRINGS.myDeals.historyTitle, lang)} • {period}</h2>
           {list.length === 0 && <Card><p className="text-center text-on-surface-variant">{tx(STRINGS.common.noResults, lang)}</p></Card>}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {list.map((deal) => <DealCard key={deal.id} deal={deal} isCompleted={activeTab === 'completed'} period={period} />)}
           </div>
         </section>

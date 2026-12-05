@@ -33,7 +33,7 @@ export function HelpPage() {
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <Header />
-      <main className="max-w-4xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
+      <main className="mx-auto w-full max-w-7xl px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
         <div>
           <h1 className="font-bold text-2xl text-on-surface">{tx(STRINGS.helpPage.title, lang)}</h1>
           <p className="text-on-surface-variant">{tx(STRINGS.helpPage.titleSub, lang)}</p>
@@ -50,7 +50,7 @@ export function HelpPage() {
           </a>
         </section>
 
-        <Card className="flex flex-col gap-4">
+        <Card className="mx-auto flex w-full max-w-[35rem] flex-col gap-4">
           {sent ? (
             <div className="flex flex-col items-center text-center gap-3 py-8">
               <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center"><Check className="w-8 h-8 text-on-primary" aria-hidden="true" /></div>

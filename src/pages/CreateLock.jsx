@@ -46,7 +46,7 @@ export function CreateLock() {
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <Header backTo="/farmer" title={STRINGS.createLock.header} />
-      <main className="max-w-2xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
+      <main className="mx-auto w-full max-w-[35rem] px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
         {!isSuccess && <StepProgress step={step} total={5} />}
         {!isSuccess && (
           <div>
@@ -56,7 +56,7 @@ export function CreateLock() {
         )}
 
         {!isSuccess && step === 1 && (
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             {CROPS.map((crop) => {
               const sel = crop.id === selectedCropId;
               return (
@@ -64,7 +64,8 @@ export function CreateLock() {
                   className={`min-h-[120px] rounded-xl p-4 flex flex-col items-center justify-center gap-2 text-center border ${sel ? 'bg-surface-container-high border-outline-bright' : 'bg-surface-container border-outline hover:border-outline-bright'}`}>
                   <CropIcon cropId={crop.id} className="w-8 h-8 text-on-surface" />
                   <span className="font-semibold text-on-surface">{lang === 'bn' ? crop.nameBn : crop.nameEn}</span>
-                  <span className="text-xs text-on-surface-variant">{crop.varieties.length} {tx(STRINGS.common.variety, lang)}</span>
+                  {crop.type === 'processed' && <span className="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-medium text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950 dark:border-violet-800">{tx(STRINGS.crops.processed, lang)}</span>}
+                  <span className="text-xs text-on-surface-variant">{crop.varieties.length} {tx(STRINGS.common.variety, lang)}{crop.unit ? ` • ${lang === 'bn' ? crop.unitBn : crop.unit}` : ''}</span>
                 </button>
               );
             })}

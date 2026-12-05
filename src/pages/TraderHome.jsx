@@ -64,7 +64,7 @@ export function TraderHome() {
     <div className="min-h-screen bg-surface text-on-surface">
       <Header />
       <TickerStrip />
-      <main className="max-w-6xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-6">
         <section>
           <h1 className="font-bold text-2xl text-on-surface">{tx(STRINGS.home.traderWelcome, lang)}</h1>
           <p className="text-on-surface-variant">{lang === 'bn' ? 'আপনার পোর্টফোলিও ও ট্রেডিং বাজার' : 'Your portfolio and the trading market'}</p>

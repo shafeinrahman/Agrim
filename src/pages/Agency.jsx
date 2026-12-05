@@ -71,7 +71,7 @@ export function AgencyDashboard() {
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <Header />
-      <main className="max-w-6xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
         <div>
           <h1 className="font-bold text-2xl text-on-surface flex items-center gap-2"><ShieldCheck className="w-6 h-6 text-primary" aria-hidden="true" />{tx(STRINGS.protection.dashboardTitle, lang)}</h1>
           <p className="text-on-surface-variant">{tx(STRINGS.protection.dashboardSub, lang)}</p>

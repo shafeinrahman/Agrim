@@ -114,7 +114,7 @@ export function Trading() {
     <div className="min-h-screen bg-surface text-on-surface">
       <Header />
       <TickerStrip />
-      <main className="max-w-6xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
+      <main className="max-w-7xl mx-auto px-4 pt-6 pb-28 lg:pb-10 flex flex-col gap-5">
         <section>
           <h1 className="font-bold text-2xl text-on-surface">{tx(STRINGS.trading.title, lang)}</h1>
           <p className="text-on-surface-variant">{tx(STRINGS.trading.titleSub, lang)}</p>

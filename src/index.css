@@ -83,6 +83,8 @@ html, body, #root {
   button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 2px solid var(--color-outline-bright); outline-offset: 2px;
   }
+  input, select, textarea { font-size: 1rem; }
+  button, a { touch-action: manipulation; }
   select, input[type='date'] { color-scheme: light; }
   .dark select, .dark input[type='date'] { color-scheme: dark; }
 }

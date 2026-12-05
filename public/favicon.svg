@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .mark { fill: #16A34A; stroke: #16A34A; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #22C55E; stroke: #22C55E; }
+    }
+  </style>
+  <path class="mark" d="M32 10 C21 22, 15 38, 13 52 C21 44, 27 30, 32 10 Z"/>
+  <path class="mark" d="M32 10 C43 22, 49 38, 51 52 C43 44, 37 30, 32 10 Z"/>
+  <path class="mark" d="M16 39 H48" stroke-width="5.5" stroke-linecap="round"/>
+</svg>
