@@ -52,3 +52,16 @@ Agrim gives unbanked Bangladeshi farmers agent-assisted access to guaranteed adv
 - **Live data:** a WebSocket channel streams live order-book updates.
 - **Core trading logic:** a price–time-priority matching engine for limit and market orders, contract margining, close-out rules, and an escrow and wallet ledger with double-entry records.
 - **No AI integration** — pricing, matching and settlement are deterministic rules.
+
+---
+
+## AI Use & Third-Party Tools Disclosure
+
+The AI assistance and outside tools used in this repository are listed here. AI tools assisted in **writing code and sample data during development**; no AI runs in the product itself.
+
+- **Code:** written with the assistance of **Google Gemini** and **Muse** (Meta's personal AI agent).
+- **Sample data:** the mock crops, prices, contracts and deals in `src/data/mockData.js` were created with the assistance of Google Gemini and Muse. All data is hardcoded demo data — no real farmer or market data is included.
+- **Outside APIs & open-source tools:** React, React Router, Vite, Tailwind CSS, PostCSS, Autoprefixer, lucide-react (icons), and Google Fonts (Hind Siliguri, Inter, Noto Sans Bengali) loaded from Google's font service. No external data APIs or AI APIs are used — the prototype runs entirely on local mock data.
+
+
+
