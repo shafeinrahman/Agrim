@@ -1,6 +1,4 @@
-# Agrim (অগ্রিম) — Complete Project Overview & Technical Reference (V3)
-
-> **Purpose of this document:** A structured, comprehensive reference for both humans and AI describing what **Agrim** is, the real-world Bangladeshi agricultural problem it solves, its business model, and a complete breakdown of every page, role, data rule, and feature implemented in the **V3** web application.
+# Agrim (অগ্রিম)
 
 ---
 
