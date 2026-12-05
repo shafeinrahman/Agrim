@@ -7,6 +7,7 @@
 ## 1. Executive Summary
 
 - **Product Name:** Agrim (অগ্রিম) — *Bangladesh's First Futures Exchange Platform* (Team **Akorno**, Brac University)
+- **Live Site:** https://agrim-dun.vercel.app/
 - **Competition Category:** Microfinance & Financial Inclusion
 - **One-Line Value Proposition:** Agrim enables Bangladeshi farmers to create pre-harvest crop futures contracts—backed by local protection agencies and micro-insurance—that buyers and traders can purchase, hold, and resell on a transparent exchange.
 - **UN SDG Alignment:**
