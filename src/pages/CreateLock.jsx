@@ -52,7 +52,7 @@ export function CreateLock() {
         )}
 
         {!isSuccess && step === 1 && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {CROPS.map((crop) => {
               const sel = crop.id === selectedCropId;
               return (
@@ -61,7 +61,7 @@ export function CreateLock() {
                   <CropIcon cropId={crop.id} className="w-8 h-8 text-on-surface" />
                   <span className="font-semibold text-on-surface">{lang === 'bn' ? crop.nameBn : crop.nameEn}</span>
                   {crop.type === 'processed' && <span className="inline-flex items-center px-2 py-0.5 rounded-full border text-[11px] font-medium text-violet-700 bg-violet-50 border-violet-200 dark:text-violet-300 dark:bg-violet-950 dark:border-violet-800">{tx(STRINGS.crops.processed, lang)}</span>}
-                  <span className="text-xs text-on-surface-variant">{crop.varieties.length} {tx(STRINGS.common.variety, lang)}</span>
+                  <span className="text-xs text-on-surface-variant">{formatNumber(crop.varieties.length, lang)} {tx(STRINGS.common.variety, lang)}</span>
                 </button>
               );
             })}

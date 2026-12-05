@@ -23,7 +23,7 @@ function ContractRow({ c }) {
           </div>
           <div className="min-w-0">
             <h3 className="font-semibold text-on-surface truncate">{lang === 'bn' ? `${c.cropBn} (${c.varietyBn})` : `${c.cropEn} (${c.varietyEn})`}</h3>
-            <p className="text-sm text-on-surface-variant">{formatUnitQuantity(c.quantityKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
+            <p className="text-sm text-on-surface-variant tabular-nums">{formatUnitQuantity(c.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(c.quantityKg * c.pricePerKg, lang)} • {lang === 'bn' ? c.districtBn : c.districtEn}</p>
           </div>
         </div>
         <StatusLabel status={c.status === 'available' ? 'pending' : c.status} />

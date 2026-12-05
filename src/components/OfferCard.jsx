@@ -31,13 +31,19 @@ export function OfferCard({ offer }) {
         </div>
       </header>
       <div className="flex items-end justify-between gap-3">
-        <div>
-          <p className="text-xl font-bold text-on-surface tabular-nums">{formatCurrency(offer.currentPricePerKg, lang)}<span className="text-sm font-normal text-on-surface-variant"> /kg</span></p>
+        <div className="min-w-0">
+          <p className="text-xl font-bold text-on-surface tabular-nums">
+            {formatCurrency(offer.currentPricePerKg, lang)}
+            <span className="text-sm font-normal text-on-surface-variant"> /{lang === 'bn' ? 'কেজি' : 'kg'}</span>
+          </p>
           <p className="text-sm text-on-surface-variant tabular-nums">
-            {tx(STRINGS.dealDetails.priceLabel, lang)}: {formatCurrency(offer.pricePerKg, lang)}/{lang === 'bn' ? 'কেজি' : 'kg'} • {formatUnitQuantity(offer.quantityKg, lang)}
+            {tx(STRINGS.dealDetails.priceLabel, lang)}: {formatCurrency(offer.pricePerKg, lang)}/{lang === 'bn' ? 'কেজি' : 'kg'}
+          </p>
+          <p className="text-sm font-semibold text-on-surface tabular-nums mt-0.5">
+            {formatUnitQuantity(offer.quantityKg, lang)} • {tx(STRINGS.dealDetails.totalPrefix, lang)}: {formatCurrency(offer.quantityKg * offer.pricePerKg, lang)}
           </p>
         </div>
-        <span className={`text-sm font-semibold tabular-nums ${chg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+        <span className={`text-sm font-semibold tabular-nums shrink-0 ${chg >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
           {chg >= 0 ? '▲' : '▼'} {Math.abs(chg).toFixed(1)}%
         </span>
       </div>

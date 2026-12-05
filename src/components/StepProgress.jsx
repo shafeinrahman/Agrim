@@ -10,11 +10,11 @@ export function StepProgress({ step, total = 4 }) {
 
   return (
     <section className="flex flex-col gap-gutter-sm" aria-label={stepTextEn}>
-      <div className="flex items-center justify-between">
-        <span className="font-body text-label-lg text-on-surface">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-base font-semibold leading-relaxed text-on-surface">
           {lang === 'bn' ? stepTextBn : stepTextEn}
         </span>
-        <span className="font-label text-label-md text-on-surface-variant">
+        <span className="text-sm font-medium leading-relaxed text-on-surface-variant">
           {lang === 'bn' ? stepTextEn : stepTextBn}
         </span>
       </div>

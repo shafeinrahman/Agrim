@@ -38,11 +38,11 @@ export default {
         'page-margin': '20px',
       },
       fontFamily: {
-        display: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        headline: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        title: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        body: ['"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
-        label: ['"Inter"', '"Hind Siliguri"', '"Noto Sans Bengali"', 'sans-serif'],
+        display: ['var(--font-bangla)'],
+        headline: ['var(--font-bangla)'],
+        title: ['var(--font-bangla)'],
+        body: ['var(--font-bangla)'],
+        label: ['"Inter"', 'var(--font-bangla)'],
       },
       fontSize: {
         'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
