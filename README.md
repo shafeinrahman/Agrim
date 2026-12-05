@@ -10,38 +10,10 @@
 - **Live Site:** https://agrim-dun.vercel.app/
 - **Competition Category:** Microfinance & Financial Inclusion
 - **One-Line Value Proposition:** Agrim enables Bangladeshi farmers to create pre-harvest crop futures contracts—backed by local protection agencies and micro-insurance—that buyers and traders can purchase, hold, and resell on a transparent exchange.
-- **UN SDG Alignment:**
-  - **SDG 2 — Target 2.c:** Ensure the proper functioning of food commodity markets and their derivatives, and facilitate timely access to market information to limit extreme food price volatility.
-  - **SDG 1 — Target 1.4:** Equal access to financial services and microfinance for smallholders.
 
 ---
 
-## 2. The Problem & Bangladesh Context
-
-1. **Syndicate & Middleman Exploitation:** Multi-layered intermediaries (*faria*, *bepari*, *aratdar*) monopolize rural supply chains, inflating retail prices **72%–116%** above farmgate prices while forcing farmers into distress sales at harvest.
-2. **No Accessible Commodity Derivatives Market:** Bangladesh lacks an accessible agricultural futures exchange for smallholders, leaving farmers unable to lock in fair forward prices before harvest and buyers exposed to severe seasonal price volatility.
-3. **Syndicate Retaliation Risk:** Bypassing politically backed wholesale syndicates can expose farmers and their produce to physical or financial retaliation.
-4. **Digital & Financial Exclusion:** Many Bangladeshi farmers lack smartphones, laptops, or technical literacy, shutting them out of direct digital marketplaces and formal credit (~80% lack formal bank loans).
-
----
-
-## 3. Core Solution & Ecosystem Roles
-
-Agrim solves these problems through three interconnected pillars:
-
-1. **Pre-Harvest Futures Contracts (Self-Serve + Agent-Assisted):**
-   - Farmers with smartphones/web access can create futures contracts directly.
-   - Farmers without smartphones can visit a local rural agent at *haats* (markets) to create contracts on their behalf.
-2. **Protection-Agency & Micro-Insurance Layer:**
-   - New contracts go to vetted **Protection Agencies** first for competitive bids (a percentage fee of the contract).
-   - Once the farmer accepts an agency's bid, the agency protects the produce against syndicate interference/extortion during the contract period, backed by capped micro-insurance.
-   - **Gating rule:** A new contract **only hits the open Offers marketplace once the farmer accepts a protection-agency bid**.
-3. **Secondary Futures Trading Exchange:**
-   - Buyers and traders can purchase active futures contracts and resell/trade them among each other before delivery, with live order books, price charts, watchlists, price alerts, and profit/loss tracking.
-
----
-
-## 4. V3 Web Application — Tech Stack, Data Rules & Global Features
+## 2. V3 Web Application — Tech Stack, Data Rules & Global Features
 
 - **Frontend Stack:** React 18, Vite, React Router (`HashRouter`), Tailwind CSS, `lucide-react` icons. (Frontend prototype using deterministic mock data in `src/data/mockData.js`; no backend required.)
 - **Units & Pricing:**
@@ -64,7 +36,7 @@ Agrim solves these problems through three interconnected pillars:
 
 ---
 
-## 5. Page-by-Page & Feature Breakdown (V3)
+## 3. Page-by-Page & Feature Breakdown (V3)
 
 ### 5.1 Welcome / Login Page (`/` — `Welcome.jsx`)
 - **Purpose:** Entry point where users choose their role.
@@ -132,13 +104,5 @@ Agrim solves these problems through three interconnected pillars:
 - **Features:**
   - Bilingual FAQ, helpline (`16200`), email support, and quick explanations of how futures, protection agencies, and insurance work.
 
-### 5.13 Commented-Out / Future-Phase Features
+### 3.13 Commented-Out / Future-Phase Features
 - **Group Order, Swap (`/swap` — `Swap.jsx`), and Barter:** Kept in the codebase but commented out / unlinked in the UI for V3 to keep the core futures + protection-agency + trading flow focused.
-
----
-
-## 6. Business Model & Revenue Streams
-
-1. **Exchange & Clearing Fee:** Small `%` commission on contract creation and secondary futures trades.
-2. **Protection & Insurance Cut:** `%` share of the contract's protection/insurance fee (with the majority going to the vetted protection agency upon verified milestone delivery, and a portion funding the capped micro-insurance reserve).
-3. **B2B Market Intelligence:** Aggregated regional supply-demand feeds and harvest price analytics sold via subscription to food processors, exporters, and institutional traders.
