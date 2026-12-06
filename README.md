@@ -50,7 +50,7 @@ Agrim gives unbanked Bangladeshi farmers agent-assisted access to guaranteed adv
 - **Backend & Database:** FastAPI with PostgreSQL.
 - **Live data:** a WebSocket channel streams live order-book updates.
 - **Core trading logic:** a price–time-priority matching engine for limit and market orders, contract margining, close-out rules, and an escrow and wallet ledger with double-entry records.
--**AI integration** — AI is advisory only (price forecasting, delivery-reliability scoring and order-book anomaly detection); matching and settlement are deterministic rules.
+- **AI integration** — AI is advisory only (price forecasting, delivery-reliability scoring and order-book anomaly detection); matching and settlement are deterministic rules.
 
 ---
 
